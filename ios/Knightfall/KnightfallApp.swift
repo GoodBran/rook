@@ -152,6 +152,9 @@ struct GameScreen: View {
         .alert("Rook", isPresented: Binding(get: { game.message != nil }, set: { _ in game.message = nil })) {
             Button("OK") { game.message = nil }
         } message: { Text(game.message ?? "") }
+        .onChange(of: game.displayedStreak) { old, new in
+            if new == 0 && old > 0 { game.feedback.douse(game.prefs) }
+        }
         .onChange(of: scene) { if scene != .active { game.feedback.stop() } }
         .task(id: canAdvance ? game.boardID : nil) {
             guard canAdvance else { return }
@@ -192,12 +195,16 @@ private struct BoardThump: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        let depth: CGFloat = (impact?.kind == .win ? 0.022 : 0.01) + 0.005 * CGFloat(impact?.heat.rawValue ?? 0)
+        let depth: CGFloat = (impact?.kind == .win ? 0.022 : 0.01) + 0.005 * CGFloat(impact?.heat.power ?? 0)
+        let brilliant = strong != 0 && impact?.grade == "Brilliant"
         content.keyframeAnimator(initialValue: CGFloat(1), trigger: strong) { board, scale in
             board.scaleEffect(scale)
         } keyframes: { _ in
             // A new puzzle clears the impact and must not replay it.
             CubicKeyframe(strong == 0 ? 1 : 1 - depth, duration: 0.05)
+            // A brilliant badge hits the board a second time, and harder.
+            CubicKeyframe(brilliant ? 1.012 : strong == 0 ? 1 : 1 - depth * 0.6, duration: brilliant ? Landing("Brilliant").contact - 0.05 : 0.02)
+            CubicKeyframe(brilliant ? 0.955 : strong == 0 ? 1 : 1 - depth * 0.3, duration: brilliant ? 0.05 : 0.02)
             SpringKeyframe(1, duration: 0.32, spring: .init(duration: 0.22, bounce: 0.5))
         }
     }

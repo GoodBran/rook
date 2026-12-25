@@ -130,6 +130,13 @@ struct Board: View {
                                     echo: impact.heat == .blazing ? StreakHeat.hot.wave : nil)
                         }
                         .id(impact.id)
+                    } else if !reduceMotion, let impact = game.impact, impact.grade == "Brilliant" {
+                        let start = Landing("Brilliant").contact
+                        Expiring(after: start + 0.7) {
+                            WinWave(origin: impact.square, whiteBelow: game.whiteBelow, color: Color(hex: 0x3fd9c4),
+                                    start: start, reach: 5)
+                        }
+                        .id(impact.id)
                     }
                 }
                 .frame(width: size, height: size)
@@ -161,12 +168,20 @@ struct Board: View {
                     Expiring(after: Sparks.length) {
                         Sparks(center: layout.center(impact.square), tile: layout.tile,
                                color: impact.heat > .cold ? impact.heat.glow : impact.badge?.color ?? Theme.flame,
-                               count: impact.clean ? (impact.unlocked ? 40 : 22) + 9 * impact.heat.rawValue : 6 * impact.heat.rawValue)
+                               count: impact.clean ? (impact.unlocked ? 40 : 22) + 9 * impact.heat.power : 6 * impact.heat.rawValue)
                     }
                     .id(impact.id)
                     .zIndex(4)
                 }
                 let markSize = layout.tile * 0.54
+                if !reduceMotion, let impact = game.impact, let grade = impact.grade, game.line == nil, !impact.unlocked,
+                   GradeBurst.length(grade) > 0 {
+                    Expiring(after: GradeBurst.length(grade)) {
+                        GradeBurst(grade: grade, center: corner(of: impact.square, layout: layout), tile: layout.tile)
+                    }
+                    .id(impact.id)
+                    .zIndex(4)
+                }
                 if let token = game.flying {
                     Color.clear.frame(width: markSize, height: markSize)
                         .anchorPreference(key: FlightEnds.self, value: .bounds) { FlightEnds.Ends(from: $0) }
@@ -176,9 +191,10 @@ struct Board: View {
                 if !reduceMotion, let impact = game.impact, let grade = impact.grade, game.line == nil, !impact.unlocked {
                     let p = layout.center(impact.square)
                     let rows = matedKing.map { layout.mateCalloutOffset(piece: impact.square, king: $0) }
-                    let room = layout.tile * (rows == nil ? 1.1 : 1.5)
-                    Expiring(after: GradeCallout.length) {
-                        GradeCallout(text: rows == nil ? grade : "Checkmate", tile: layout.tile,
+                    let room = layout.tile * (rows != nil ? 1.5 : grade == "Brilliant" ? 1.7 : 1.1)
+                    let text = rows == nil ? grade : "Checkmate"
+                    Expiring(after: GradeCallout.length(text)) {
+                        GradeCallout(text: text, tile: layout.tile,
                                      scale: rows == nil ? 0.36 : 0.44, below: (rows ?? -1) > 0)
                     }
                         .position(x: min(size - room, max(room, p.x)), y: p.y + layout.tile * (rows.map { CGFloat($0) } ?? -0.92))

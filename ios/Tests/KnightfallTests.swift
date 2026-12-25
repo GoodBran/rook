@@ -358,8 +358,16 @@ final class KnightfallTests: XCTestCase {
     }
 
     func testStreakHeatsTheWall() throws {
-        XCTAssertEqual([0, 4, 5, 9, 10, 24, 25, 300].map { StreakHeat(streak: $0) },
-                       [.cold, .cold, .warm, .warm, .hot, .hot, .blazing, .blazing])
+        XCTAssertEqual([0, 1, 4, 5, 9, 10, 24, 25, 300].map { StreakHeat(streak: $0) },
+                       [.cold, .kindled, .kindled, .warm, .warm, .hot, .hot, .blazing, .blazing])
+        // Every solve feeds the fire, from the first one on.
+        let fires = (0...40).map { Blaze(streak: Double($0)) }
+        XCTAssertEqual(fires[0].reach, 0)
+        for (small, large) in zip(fires, fires.dropFirst()) {
+            XCTAssertLessThan(small.reach, large.reach)
+            XCTAssertLessThanOrEqual(small.span, large.span)
+            XCTAssertLessThanOrEqual(small.embers, large.embers)
+        }
         let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         let suite = UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
@@ -385,7 +393,8 @@ final class KnightfallTests: XCTestCase {
     }
 
     func testMoveCuesAreBundled() {
-        for name in ["step1", "step2", "step3", "collect1", "collect2", "collect3", "heat1", "heat2", "heat3"] {
+        for name in ["step1", "step2", "step3", "collect1", "collect2", "collect3", "heat1", "heat2", "heat3",
+                     "brilliant", "great", "douse"] {
             XCTAssertNotNil(Bundle.main.url(forResource: name, withExtension: "wav"))
         }
     }

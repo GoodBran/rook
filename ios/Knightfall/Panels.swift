@@ -203,7 +203,8 @@ private struct Badges: View {
             }
             if let description = GradeMark.guide.first(where: { $0.0 == grade })?.1 {
                 HStack(spacing: 12) {
-                    GradeMark(grade: grade, size: 37)
+                    // Shows how the badge lands during play.
+                    GradeStamp(grade: grade, size: 37)
                         .accessibilityHidden(true)
                     explanation(grade, description)
                 }

@@ -17,6 +17,9 @@ struct WinWave: View {
     let color: Color
     // A second front of fire follows the first at the highest heat.
     var echo: Color?
+    // A brilliant move sends a smaller wave that starts with the badge and fades with distance.
+    var start = 0.0
+    var reach = 100.0
     @State private var clock = EffectClock()
 
     static let length = 1.05
@@ -35,9 +38,9 @@ struct WinWave: View {
                     item.element.map { tone in layout.squares.map { ((item.offset, tone), $0) } } ?? []
                 }) {
                     let (order, color) = front
-                    let phase = (time - 0.24 * Double(order) - Self.delay(from: origin, to: square)) / 0.28
+                    let phase = (time - start - 0.24 * Double(order) - Self.delay(from: origin, to: square)) / 0.28
                     guard phase > 0, phase < 1 else { continue }
-                    let glow = sin(.pi * pow(phase, 0.62))
+                    let glow = sin(.pi * pow(phase, 0.62)) * max(0, 1 - (Self.delay(from: origin, to: square) - 0.02) / 0.045 / reach)
                     let center = layout.center(square)
                     let frame = CGRect(x: center.x, y: center.y, width: 0, height: 0)
                         .insetBy(dx: -layout.tile / 2, dy: -layout.tile / 2)
@@ -112,7 +115,7 @@ struct Sparks: View {
         }
     }
 
-    private static func star(_ radius: CGFloat) -> Path {
+    static func star(_ radius: CGFloat) -> Path {
         Path { path in
             path.move(to: CGPoint(x: 0, y: -radius))
             for turn in 1...4 {
@@ -239,12 +242,15 @@ struct EffectWarmup: View {
 
     var body: some View {
         if !reduceMotion {
-            Expiring(after: 0.6) {
+            Expiring(after: 1.3) {
                 ZStack {
                     WinWave(origin: "e4", whiteBelow: true, color: Theme.gold)
                     Sparks(center: CGPoint(x: 100, y: 100), tile: 40, color: Theme.flame, count: 8)
                     GradeStamp(grade: "Best", size: 24)
                     GradeCallout(text: "Best", tile: 40)
+                    GradeCallout(text: "Brilliant", tile: 40)
+                    GradeStamp(grade: "Brilliant", size: 24)
+                    GradeBurst(grade: "Brilliant", center: CGPoint(x: 100, y: 100), tile: 40)
                 }
                 .frame(width: 200, height: 200)
             }

@@ -5,7 +5,7 @@ HQ preview of "chess pieces.wav" by simone_ds, CC0, freesound.org/s/366065/.
 The game and production build use only the checked-in WAV files.
 
 Use python3 scripts/audio.py steps to rebuild only the iPhone app's cues for
-correct moves, collected badges and streak fire. They need no recording or network access.
+correct moves, rare grades, collected badges and streak fire. They need no recording or network access.
 """
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -141,6 +141,25 @@ def steps():
         for step, note in enumerate(notes):
             mix(track, .05 + .07 * step, tine(note, .07) * .3)
         write(f"heat{level}", track * (.12 + .04 * level) / np.max(abs(track)), STEPS)
+    # Great is one firm rising fourth. Brilliant hits low, then runs up into a shimmer.
+    for name, length, level, notes in [
+        ("great", .6, .2, [(0, 57, .7), (0, 69, .8), (.07, 74, 1), (.078, 81, .4)]),
+        ("brilliant", 1.5, .24, [(0, 50, 1), (0, 62, .7), (.05, 74, .6), (.11, 78, .65), (.17, 81, .7), (.23, 86, .8),
+                                 (.31, 90, .7), (.42, 93, .4), (.54, 90, .28), (.66, 93, .2), (.78, 98, .12)]),
+    ]:
+        track = np.zeros_like(clock(length))
+        for at, note, gain in notes:
+            mix(track, at, tine(note, .075 if name == "great" else .13) * gain)
+        write(name, track * level / np.max(abs(track)), STEPS)
+    # The fire goes out. A hiss closes from bright to dark over a few last crackles.
+    t = clock(1.1)
+    white = air.normal(size=len(t))
+    dark = np.convolve(white, np.hanning(48) / np.hanning(48).sum(), "same") * 4
+    fade = np.exp(-t / .2)
+    track = (white * .5 * fade + dark * (1 - fade)) * (1 - np.exp(-t / .02)) * np.exp(-t / .24)
+    for at in air.uniform(.2, .8, 7):
+        mix(track, at, air.normal(size=round(.006 * RATE)) * np.exp(-clock(.006) / .0012) * air.uniform(.1, .3))
+    write("douse", track * .15 / np.max(abs(track)), STEPS)
 
 
 if __name__ == "__main__":

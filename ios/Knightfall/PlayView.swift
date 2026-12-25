@@ -32,15 +32,8 @@ struct PlayHeader: View {
                     game.panel = .streaks
                 } label: {
                     HStack(spacing: 7) {
-                        let flame = Image(systemName: "flame.fill")
-                            .font(.system(size: 15 + 1.5 * CGFloat(game.heat.rawValue), weight: .semibold))
-                            .foregroundStyle(streak > 0 ? AnyShapeStyle(game.heat.flame) : AnyShapeStyle(Theme.quiet))
                         ZStack {
-                            if reduceMotion {
-                                flame
-                            } else {
-                                flame.symbolEffect(.bounce, options: .nonRepeating.speed(1.25), value: game.streakWinID)
-                            }
+                            StreakFlame(heat: game.heat, streak: streak, wins: game.streakWinID)
                             Circle().stroke(.quaternary, lineWidth: 3)
                             Circle().trim(from: 0, to: progress)
                                 .stroke(Theme.flame, style: StrokeStyle(lineWidth: 3, lineCap: .round))
@@ -52,7 +45,7 @@ struct PlayHeader: View {
                         Text(streak.formatted())
                             .monospacedDigit()
                             .contentTransition(reduceMotion ? .identity : .numericText(value: Double(streak)))
-                            .animation(reduceMotion ? nil : .snappy(duration: 0.26), value: game.streakWinID)
+                            .animation(reduceMotion ? nil : .snappy(duration: 0.26), value: streak)
                     }
                     .font(.title3.weight(.semibold))
                     .keyframeAnimator(initialValue: 0.0, trigger: game.streakWinID) { content, glow in

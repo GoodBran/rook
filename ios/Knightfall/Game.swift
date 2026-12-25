@@ -281,7 +281,8 @@ final class Game {
             if sound {
                 // The new streak decides how much fire goes with the win.
                 if reward != nil { game.streakBeforeLanding = nil }
-                game.feedback.move(next.last, game.prefs, missed: missed, step: step, reward: reward, heat: game.heat)
+                let grade = !missed && (step != nil || reward != nil) && game.line == nil ? game.boardGrade : nil
+                game.feedback.move(next.last, game.prefs, missed: missed, step: step, reward: reward, heat: game.heat, grade: grade)
             }
             if reward != nil {
                 game.streakBeforeLanding = nil
@@ -309,7 +310,7 @@ final class Game {
                         badge: clean ? StreakBadge.earned(at: state.streak) : nil,
                         clean: clean, unlocked: unlockedBadge != nil, heat: heat,
                         grade: (correct || won) && line == nil ? boardGrade : nil)
-        if impact?.grade != nil { feedback.stamp(prefs) }
+        if let grade = impact?.grade { feedback.stamp(prefs, grade: grade) }
         for piece in position.pieces {
             if piece.square == last.to {
                 acts[piece.id] = Act(id: actID, kind: missed ? .shake : .settle)
@@ -361,7 +362,9 @@ final class Game {
         lateGrade = false
         // Avoid flashing a late grade just before the reply removes it.
         replyBadgeDeadline = .now + .milliseconds(330)
-        after(500) { game in
+        // A rare badge gets time to land before the reply.
+        let hold = ["Brilliant": 1200, "Great": 640][verdict?.grade ?? ""] ?? 500
+        after(hold) { game in
             game.collect()
             try game.core.call("reply")
             try game.commit()
