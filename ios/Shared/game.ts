@@ -18,10 +18,18 @@ import {
 } from '../../src/game'
 import { exportProgress, importProgress, maxFileBytes, type Session } from '../../src/progressFile'
 import { rewardFor } from '../../src/rewards'
+import {
+  missed as missedPuzzles,
+  practicePuzzle,
+  record,
+  repair,
+  stats as summarize,
+  type Logged,
+} from './stats'
 
 let deck: Puzzle[]
 let byId: Map<string, Puzzle>
-let session: Session
+let session: Session & Logged
 
 export function load(json: string) {
   deck = JSON.parse(json)
@@ -44,15 +52,32 @@ export function preview(file: string) {
 }
 
 export function restore(file: string) {
-  session = importProgress(file, byId)
+  session = repair(importProgress(file, byId), byId)
 }
 
 // Bookmarks from the web game stay in the session, so exporting returns them intact.
-export function history() {
-  return JSON.stringify(session.recent)
+export function stats() {
+  return JSON.stringify(summarize(session, byId))
 }
 
-// Resolve just the visible thumbnails in the history list. The solver
+export function missed() {
+  return JSON.stringify(missedPuzzles(session))
+}
+
+// Keep every result with its date and time. Practice stays out of the log, but
+// a clean solve there settles an earlier miss.
+function settle(finished: Round) {
+  if (!finished.review) session = record(session, finished, Math.floor(Date.now() / 1000))
+  else if (session.round.done === 'solved' && !session.mended?.includes(finished.id))
+    session = { ...session, mended: [...(session.mended ?? []), finished.id] }
+}
+
+export function spend(ms: number) {
+  const { done, review } = session.round
+  if (!done && !review) patch({ ms: (session.round.ms ?? 0) + Math.round(ms) })
+}
+
+// Resolve just the visible thumbnails in the list of missed puzzles. The solver
 // always sits at the bottom, as on the full board.
 export function thumbnail(id: string) {
   const { startFen, side, last } = parsePuzzle(byId.get(id)!)
@@ -100,13 +125,26 @@ export function resume() {
 export function advance() {
   resume()
   // Preserve imported positions, but never carry a hidden web filter into the next puzzle.
+  const { round } = session
   session = newPuzzle(session, deck, { theme: 'all', level: -1 })
+  settle(round)
 }
 
 export function review(id: string, number: number) {
   if (!byId.has(id)) return
-  session.suspended ??= session.round
-  session.round = newRound(id, number, true)
+  const { round } = session
+  session.suspended ??= round
+  // Replaying a practice puzzle keeps the practice going.
+  session.round = { ...newRound(id, number, true), ...(round.id === id && { tactic: round.tactic }) }
+}
+
+// Puzzles used for practice won't come up again as rated ones.
+export function practice(tactic: string) {
+  const next = practicePuzzle(session, byId, tactic)
+  if (!next) return
+  review(next.id, next.number)
+  patch({ tactic })
+  session.seen = [...new Set([...session.seen, next.id])]
 }
 
 export function assist() {
@@ -119,6 +157,7 @@ export function hint() {
   if (hint < 2) return patch({ hint: hint + 1, missed: true })
   patch({ played: parsePuzzle(byId.get(id)!).solution, hint: 0 })
   session = finish(session, 'revealed')
+  settle(session.round)
 }
 
 // The puzzle line decides correctness, even while Stockfish is calculating.
@@ -132,8 +171,10 @@ export function attempt(uci: string) {
     return false
   }
   patch({ played: [...played, uci], hint: 0 })
-  if (move.san.endsWith('#') || played.length + 1 === solution.length)
+  if (move.san.endsWith('#') || played.length + 1 === solution.length) {
     session = finish(session, missed ? 'assisted' : 'solved')
+    settle(session.round)
+  }
   return true
 }
 

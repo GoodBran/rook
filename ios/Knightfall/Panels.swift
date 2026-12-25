@@ -8,7 +8,7 @@ struct GamePanel: View {
         NavigationStack {
             Group {
                 switch panel {
-                case .history: HistoryView(game: game)
+                case .stats: StatsView(game: game)
                 case .settings: SettingsView(game: game)
                 case .streaks, .grades:
                     Badges(game: game, showGrades: panel == .grades,
@@ -26,38 +26,6 @@ struct GamePanel: View {
         .tint(Theme.accent)
         .presentationDragIndicator(.visible)
         .presentationDetents(panel == .streaks || panel == .grades ? [.height(548), .large] : [.large])
-    }
-}
-
-private struct HistoryView: View {
-    let game: Game
-
-    var body: some View {
-        List {
-            if game.state.attempts > 0 {
-                Section {
-                    HStack {
-                        stat("Played", game.state.attempts)
-                        stat("Solved", game.state.solved)
-                        stat("First try", game.state.clean)
-                    }
-                    .padding(.vertical, 8)
-                }
-                .listRowBackground(Theme.card)
-            }
-            Section { PuzzleRows(game: game) }.listRowBackground(Theme.card)
-        }
-        .onField()
-        .navigationTitle("History")
-    }
-
-    private func stat(_ name: String, _ value: Int) -> some View {
-        VStack(spacing: 4) {
-            Text(value.formatted()).font(.title2.bold()).lineLimit(1).minimumScaleFactor(0.6)
-            Text(name).font(.caption).foregroundStyle(Theme.quiet)
-        }
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
     }
 }
 
@@ -241,65 +209,6 @@ private extension View {
     }
 }
 
-private struct MiniBoard: View {
-    struct Diagram: Decodable {
-        let images: [String?]
-        let from, to: Int
-    }
-
-    let game: Game
-    let id: String
-    @Environment(\.colorScheme) private var scheme
-    @State private var diagram: Diagram?
-
-    var body: some View {
-        let colors = BoardPalette(night: scheme == .dark)
-        Canvas { context, size in
-            guard let diagram else { return }
-            let tile = size.width / 8
-            for (index, image) in diagram.images.enumerated() {
-                let row = index / 8, column = index % 8
-                let frame = CGRect(x: CGFloat(column) * tile, y: CGFloat(row) * tile, width: tile, height: tile)
-                let dark = !(row + column).isMultiple(of: 2)
-                let color = colors.square(dark: dark, from: index == diagram.from, to: index == diagram.to)
-                context.fill(Path(frame), with: .color(color))
-                if let image { context.draw(Image(image), in: frame) }
-            }
-        }
-        .frame(width: 64, height: 64)
-        .clipShape(RoundedRectangle(cornerRadius: 6))
-        .accessibilityHidden(true)
-        .task(id: id) { diagram = try? game.core.read("thumbnail", [id]) }
-    }
-}
-
-private struct PuzzleRows: View {
-    let game: Game
-
-    var body: some View {
-        let entries: [Entry] = (try? game.core.read("history")) ?? []
-        if entries.isEmpty {
-            ContentUnavailableView("No results yet", systemImage: "clock",
-                                   description: Text("Finish a puzzle to see it here and play it again."))
-        }
-        ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
-            Button { game.review(id: entry.id, number: entry.number) } label: {
-                HStack(spacing: 12) {
-                    MiniBoard(game: game, id: entry.id)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("Puzzle \(entry.number)").font(.headline)
-                        Text(entry.result.capitalized).font(.footnote).foregroundStyle(Theme.quiet)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-        }
-    }
-}
-
 private struct AboutView: View {
     var body: some View {
         List {
@@ -308,6 +217,7 @@ private struct AboutView: View {
                     Text("Play from the bottom. Tap a piece and its destination, or drag it. Your opponent replies automatically.")
                     Text("Hint shows the piece, then the move. Show Solution plays out the line. Analyze lets you try other moves with Stockfish.")
                     Text("Solve on your first try to grow your streak. Hints, analysis and mistakes count as assistance. Skipping, revealing or finishing with help ends your streak. Practice leaves your score unchanged.")
+                    Text("Stats rates you against each puzzle’s Lichess rating. Only a clean first try counts as a win. A tactic’s number shows how far above or below your overall rating you play it.")
                 }
                 Section("Analysis") {
                     Text("Positive scores favor White. Negative scores favor Black. M means a forced mate. Tap Best line to play through Stockfish’s suggestion.")

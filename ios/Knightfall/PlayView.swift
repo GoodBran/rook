@@ -12,7 +12,7 @@ struct PlayHeader: View {
         let progress = game.unlockedBadge == nil ? next.map { Double(streak) / Double($0.rawValue) } ?? 1 : 1
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Puzzle \(game.round.number)")
+                Text(game.round.tactic ?? "Puzzle \(game.round.number)")
                     .font(.largeTitle.weight(.heavy))
                     .accessibilityAddTraits(.isHeader)
                 if let next, !game.round.review {
@@ -285,8 +285,9 @@ struct PlayFooter: View {
 
             Group {
                 if game.complete {
-                    PuzzleAction(title: game.round.review ? "Return to Puzzle" : "Next Puzzle") {
-                        if game.round.review { game.resume() } else { game.next() }
+                    PuzzleAction(title: game.round.review && game.round.tactic == nil ? "Return to Puzzle" : "Next Puzzle") {
+                        if let tactic = game.round.tactic { game.practice(tactic) }
+                        else if game.round.review { game.resume() } else { game.next() }
                     }
                     .transition(reduceMotion ? .identity : .scale(scale: 0.94).combined(with: .opacity))
                 } else {

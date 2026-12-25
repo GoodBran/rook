@@ -83,9 +83,9 @@ final class KnightfallTests: XCTestCase {
         let exported = try XCTUnwrap(JSONSerialization.jsonObject(with: core.export()) as? [String: Any])
         let saved = (exported["session"] as? [String: Any])?["saved"] as? [[String: Any]]
         XCTAssertEqual(saved?.compactMap { $0["id"] as? String }, ["120Gk"])
-        let history: [Entry] = try core.read("history")
-        XCTAssertEqual(history.map(\.id), ["120Gk"])
-        XCTAssertEqual(history.first?.result, "solved")
+        let stats: Stats = try core.read("stats")
+        XCTAssertEqual(stats.count, 1)
+        XCTAssertGreaterThan(stats.rating, 1500)
         XCTAssertEqual(state.streak, 1)
         XCTAssertEqual(try core.board(state.round.played).terminal, "Checkmate")
         XCTAssertThrowsError(try core.call("restore", ["{}"]))
@@ -125,6 +125,59 @@ final class KnightfallTests: XCTestCase {
         XCTAssertEqual(restored.round.id, active.round.id)
         XCTAssertFalse(restored.round.review)
         XCTAssertEqual(restored.attempts, 1)
+    }
+
+    func testOlderProgressSeedsStats() throws {
+        let core = try GameCore()
+        try core.call("advance")
+        try core.call("advance")
+        var file = try XCTUnwrap(JSONSerialization.jsonObject(with: core.export()) as? [String: Any])
+        var session = try XCTUnwrap(file["session"] as? [String: Any])
+        XCTAssertEqual((session["log"] as? [[Any]])?.count, 2)
+        // Progress saved before the log existed, then a damaged log.
+        for log in [nil, [["nope", 1, "solved"], "junk", ["120Gk", 1, "skipped"]]] as [[Any]?] {
+            session["log"] = log
+            file["session"] = session
+            let data = try JSONSerialization.data(withJSONObject: file)
+            try core.call("restore", [String(decoding: data, as: UTF8.self)])
+            let stats: Stats = try core.read("stats")
+            XCTAssertEqual(stats.count, 2)
+            XCTAssertEqual(stats.missed, 2)
+            XCTAssertLessThan(stats.rating, 1500)
+            let state: Snapshot = try core.read("snapshot")
+            XCTAssertEqual(state.attempts, 2)
+            XCTAssertEqual(state.round.number, 3)
+        }
+    }
+
+    func testPracticeKeepsTheRatingAndClearsMisses() throws {
+        let core = try GameCore()
+        try core.call("advance")
+        let before: Stats = try core.read("stats")
+        let active: Snapshot = try core.read("snapshot")
+        try core.call("practice", ["Forks"])
+        let fork: Snapshot = try core.read("snapshot")
+        XCTAssertEqual(fork.round.tactic, "Forks")
+        XCTAssertTrue(fork.round.review)
+        let backup = String(decoding: try core.export(), as: UTF8.self)
+        try core.call("restore", [backup])
+        for _ in 1...3 { try core.call("hint") }
+        try core.call("practice", ["Forks"])
+        let another: Snapshot = try core.read("snapshot")
+        XCTAssertNotEqual(another.round.id, fork.round.id)
+        try core.call("review", ["120Gk", 1])
+        try core.call("attempt", ["g4f6"])
+        try core.call("reply")
+        try core.call("attempt", ["d3h7"])
+        let after: Stats = try core.read("stats")
+        XCTAssertEqual(before.missed, 1)
+        XCTAssertEqual(after.missed, 0)
+        XCTAssertEqual(after.rating, before.rating)
+        XCTAssertEqual(after.count, 1)
+        try core.call("resume")
+        let resumed: Snapshot = try core.read("snapshot")
+        XCTAssertEqual(resumed.round.id, active.round.id)
+        XCTAssertNil(resumed.round.tactic)
     }
 
     func testImportedFiltersDoNotLimitFuturePuzzles() throws {

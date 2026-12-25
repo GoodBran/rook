@@ -45,14 +45,12 @@ final class KnightfallUITests: XCTestCase {
         app.buttons["Next Puzzle"].tap()
         expect("Puzzle 2")
         expect("Black to move")
-        app.buttons["History"].tap()
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Solved' AND label CONTAINS 'Puzzle 1'"))
-            .firstMatch.waitForExistence(timeout: 5))
-        capture("History")
-        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Puzzle 1'")).firstMatch.tap()
-        XCTAssertTrue(app.buttons["Return"].waitForExistence(timeout: 5))
-        app.buttons["Return"].tap()
-        expect("Puzzle 2")
+        app.buttons["Stats"].tap()
+        expect("Puzzle rating")
+        expect("1 rated")
+        expect("1 played")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label CONTAINS 'missed'")).firstMatch.exists)
+        capture("Stats")
     }
 
     func testTryAnotherMove() {
@@ -113,12 +111,13 @@ final class KnightfallUITests: XCTestCase {
         capture("Settings")
         app.buttons["Close"].tap()
         capture("Coordinates")
-        app.buttons["History"].tap()
-        let historyPuzzle = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Puzzle 1'")).firstMatch
-        XCTAssertTrue(historyPuzzle.waitForExistence(timeout: 5))
+        app.buttons["Stats"].tap()
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'missed puzzles'")).firstMatch.tap()
+        let missedPuzzle = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Puzzle 1'")).firstMatch
+        XCTAssertTrue(missedPuzzle.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Difficulty' OR label BEGINSWITH 'Tactic'")).firstMatch.exists)
         XCTAssertFalse(app.buttons["Start Puzzles"].exists)
-        historyPuzzle.tap()
+        missedPuzzle.tap()
         XCTAssertTrue(app.buttons["Return"].waitForExistence(timeout: 5))
         app.buttons["Return"].tap()
         app.buttons["Next Puzzle"].tap()

@@ -31,6 +31,9 @@ export type Round = Entry & {
   missed: boolean
   done?: Result
   review: boolean
+  // Set by the iPhone app: time spent thinking, and the tactic being practiced.
+  ms?: number
+  tactic?: string
 }
 export type Progress = {
   round: Round

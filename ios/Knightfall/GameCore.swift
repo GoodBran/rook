@@ -11,6 +11,7 @@ struct Round: Decodable {
     let review, missed: Bool
     let played: [String]
     let done: String?
+    let tactic: String?
 
     var replying: Bool { done == nil && !played.count.isMultiple(of: 2) }
 }
@@ -31,6 +32,23 @@ struct Entry: Decodable, Identifiable {
     let id: String
     let number: Int
     let result: String
+}
+
+struct Stats: Decodable {
+    struct Point: Decodable, Identifiable {
+        let puzzle, value: Int
+        var id: Int { puzzle }
+    }
+    struct Tactic: Decodable, Identifiable {
+        let name: String
+        let count, difference: Int
+        var id: String { name }
+    }
+    let rating, count, missed: Int
+    let curve: [Point]
+    // Strongest first. A tactic waits in `learning` until it has enough results.
+    let tactics: [Tactic]
+    let learning: [String]
 }
 
 struct ProgressPreview: Decodable {

@@ -133,7 +133,7 @@ struct GameScreen: View {
                     } else if game.round.review {
                         Button("Return", systemImage: "chevron.backward") { game.resume() }
                     } else {
-                        Button("History", systemImage: "clock.arrow.circlepath") { game.panel = .history }
+                        Button("Stats", systemImage: "chart.bar.xaxis") { game.panel = .stats }
                     }
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
@@ -152,7 +152,10 @@ struct GameScreen: View {
         .alert("Rook", isPresented: Binding(get: { game.message != nil }, set: { _ in game.message = nil })) {
             Button("OK") { game.message = nil }
         } message: { Text(game.message ?? "") }
-        .onChange(of: scene) { if scene != .active { game.feedback.stop() } }
+        .onChange(of: scene) {
+            if scene != .active { game.feedback.stop() }
+            game.setActive(scene == .active)
+        }
         .task(id: canAdvance ? game.boardID : nil) {
             guard canAdvance else { return }
             do { try await Task.sleep(for: .milliseconds(game.unlockedBadge == nil ? 1500 : 2500)) } catch { return }
