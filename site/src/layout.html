@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  {{canonical}}
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbdf9a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#24304a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rook">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{site}}{{path}}">
+  <meta property="og:image" content="{{site}}/images/share.png">
+  <meta property="og:image:alt" content="Rook, chess puzzles for iPhone, with a puzzle and the stats screen on two phones">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/mark.svg">
+  <link rel="apple-touch-icon" href="/images/icon.png">
+  <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v={{stamp}}">
+  <script defer src="/site.js?v={{stamp}}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap bar">
+    {{brand}}
+    <nav aria-label="Main">
+      <a href="/#film">Film</a>
+      <a href="/#streaks">Streaks</a>
+      <a href="/#stats">Stats</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <a class="button small" href="/#puzzle">Try a puzzle</a>
+  </header>
+  <main id="main">
+    {{content}}
+  </main>
+  <footer class="{{footer}}">
+    <div class="wrap">
+      {{closing}}
+      <div class="legal">
+        {{brand}}
+        <nav aria-label="Footer">
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="{{repo}}">GitHub</a>
+          <a href="{{repo}}/blob/main/CREDITS.md">Credits</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

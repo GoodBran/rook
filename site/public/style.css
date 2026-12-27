@@ -1,0 +1,266 @@
+@font-face {font-family: Nunito; src: url('/fonts/nunito.woff2') format('woff2'); font-weight: 200 1000; font-display: swap}
+/* The app's own colors: navy on gold by day, gold on navy by night. */
+:root {
+  --ink: #18243d;
+  --text: #5a5140;
+  --accent: #22355a;
+  --line: #e8d6a8;
+  --page: #fffcf4;
+  --soft: #fdf3da;
+  --card: #fffaec;
+  --field: linear-gradient(180deg, #fbdf9a, #fdf3da);
+  --key: #24375e;
+  --key-base: #0e172a;
+  --key-ink: #f8d276;
+  --quiet: #fffaec;
+  --quiet-base: #e3c37c;
+  --quiet-ink: #22355a;
+  --light: #f8efdb;
+  --dark: #6a80ad;
+  --last: #eab64a;
+  --edge: #a88a4c;
+  --gutter: clamp(1.4rem, 5vw, 4rem);
+  --bar: 5.5rem;
+  color-scheme: light dark;
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+  font: 600 100%/1.5 Nunito, ui-rounded, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f8f1e0;
+    --text: #bcc0ca;
+    --accent: #f4c763;
+    --line: #2c3b5c;
+    --page: #0b111d;
+    --soft: #131c30;
+    --card: #25324f;
+    --field: linear-gradient(180deg, #2a3856, #0f1729);
+    --key: #f4c763;
+    --key-base: #b57e22;
+    --key-ink: #141d2f;
+    --quiet: #32436a;
+    --quiet-base: #182238;
+    --quiet-ink: #f8d276;
+    --light: #d8d0bd;
+    --dark: #50658f;
+    --last: #cf9f3c;
+    --edge: #56617c;
+  }
+}
+* {box-sizing: border-box}
+body,h1,h2,p,dl,dd {margin: 0}
+a {color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px}
+a:hover {text-decoration-thickness: 2px}
+button,a,summary {touch-action: manipulation}
+button {color: inherit; background: none; border: 0; padding: 0; font: inherit; cursor: pointer}
+summary {cursor: pointer}
+img,svg,video,picture {display: block}
+img,video {max-width: 100%; height: auto}
+[hidden] {display: none !important}
+:focus-visible {outline: 3px solid var(--accent); outline-offset: 4px}
+.skip:not(:focus) {position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden}
+.skip:focus {position: absolute; left: 1rem; top: 1rem; background: var(--page); z-index: 5; padding: .7rem 1rem; border-radius: .6rem}
+.wrap {width: min(100% - 2 * var(--gutter), 75rem); margin-inline: auto}
+
+/* Type */
+h1,h2 {font-weight: 950; letter-spacing: -.035em; line-height: 1; text-wrap: balance}
+h1 {font-size: clamp(3rem, 6.6vw, 6rem); line-height: .95}
+h2 {font-size: clamp(2.4rem, 4.6vw, 4rem)}
+.lead {font-size: clamp(1.15rem, 1.6vw, 1.38rem); line-height: 1.45; letter-spacing: -.01em; color: var(--text); max-width: 26em; text-wrap: pretty}
+.facts {font-size: 1rem; color: var(--text)}
+
+/* Buttons are keys with real travel, like the app's. */
+.button {display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0 1.8rem; border-radius: 1.15rem; font-size: 1.12rem; font-weight: 850; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; color: var(--key-ink); background: var(--key); box-shadow: 0 5px 0 var(--key-base); margin-bottom: 5px; transition: translate .12s, box-shadow .12s, filter .15s}
+.button:hover {filter: brightness(1.08)}
+.button:active {translate: 0 5px; box-shadow: 0 0 0 var(--key-base)}
+.button.quiet {color: var(--quiet-ink); background: var(--quiet); box-shadow: 0 5px 0 var(--quiet-base)}
+.button.quiet:active {box-shadow: 0 0 0 var(--quiet-base)}
+.button.small {min-height: 2.75rem; padding: 0 1.2rem; font-size: 1rem; border-radius: .95rem}
+
+/* Header */
+.bar {position: absolute; z-index: 3; inset: 0 0 auto; height: var(--bar); display: flex; align-items: center; justify-content: space-between}
+.brand {display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-size: 1.75rem; font-weight: 950; letter-spacing: -.035em; color: inherit; text-decoration: none}
+.brand img {width: 2.6rem; height: 2.6rem; border-radius: 50%; box-shadow: 0 0 0 2px #fff6}
+nav {display: flex; gap: clamp(1.1rem, 2.6vw, 2.4rem)}
+nav a {display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.05rem; font-weight: 750; color: inherit; text-decoration: underline transparent}
+nav a:hover {text-decoration-color: currentColor}
+
+/* Sections fill a screen each. */
+section {position: relative; display: grid; align-items: center; min-height: max(100svh, 46rem); padding-block: 6rem; overflow: hidden}
+.split {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center}
+.actions {display: flex; flex-wrap: wrap; gap: .9rem}
+.phone {overflow: hidden; width: min(100%, 20.5rem); border: .55rem solid #0a0e17; border-radius: 3.5rem; background: #0a0e17; box-shadow: 0 0 0 2px var(--edge), 0 24px 50px -10px #3a260866, 0 60px 110px -30px #3a260880}
+.phone img {width: 100%; border-radius: 2.95rem}
+
+.hero {background: var(--field); padding-block: 0}
+.pitch .lead {margin-block: 1.5rem 2rem}
+.pitch .facts {margin-top: 1.1rem}
+.phones {position: relative; align-self: end; height: 100svh; min-height: 46rem}
+.phones .phone {position: absolute; width: 21.5rem}
+.phones .front {right: 0; top: 7.5rem; rotate: 3deg}
+.phones .back {right: 14rem; top: 15.5rem; rotate: -5deg}
+
+.film {background: #0b111d; color: #f8f1e0; padding-block: 4.5rem}
+.film .wrap {display: grid; justify-items: center; gap: 1.8rem}
+.film :focus-visible,.streaks :focus-visible {outline-color: #f4c763}
+.screen {position: relative; width: min(100%, (100svh - 15.5rem) * 16 / 9); min-width: min(100%, 40rem); aspect-ratio: 16 / 9; border-radius: 1.6rem; overflow: hidden; background: #05080f; box-shadow: 0 0 0 1px #ffffff1f, 0 40px 100px #0008}
+.screen video {width: 100%; height: 100%; object-fit: cover}
+.play {position: absolute; left: 5.5%; bottom: 9%; display: flex; align-items: center; gap: .75rem; min-height: 4rem; padding: 0 1.9rem 0 1.5rem; border-radius: 1.25rem; background: #f4c763; color: #141d2f; box-shadow: 0 5px 0 #b57e22; font-size: 1.2rem; font-weight: 900; text-decoration: none; transition: translate .12s, box-shadow .12s, filter .15s}
+.play svg {width: 1.4rem}
+.play:hover {filter: brightness(1.07)}
+.play:active {translate: 0 5px; box-shadow: 0 0 0 #b57e22}
+.play.loading {filter: saturate(.5)}
+
+/* The puzzle */
+.try {background: var(--field)}
+.try .split {grid-template-columns: minmax(0, 5fr) minmax(0, 6fr)}
+.try .lead {margin-top: 1.2rem}
+.status {display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; margin-block: 2.2rem 1.8rem}
+.status img {border-radius: 50%}
+.status b {display: block; font-size: 1.7rem; font-weight: 950; letter-spacing: -.025em; line-height: 1.15}
+.status span {color: var(--text); font-size: 1.08rem}
+.status.yes img {animation: hop .45s cubic-bezier(.2,.8,.3,1)}
+.status.no img {animation: shake .4s}
+.board {position: relative; justify-self: end; display: grid; grid-template-columns: repeat(8, 1fr); width: min(100%, 38rem, 100svh - 9rem); aspect-ratio: 1; border: .6rem solid #22355a; border-radius: 1.7rem; background: #22355a; box-shadow: 0 30px 70px -14px #3a260866; user-select: none; -webkit-user-select: none; transition: border-color .4s, box-shadow .4s}
+.board button {position: relative; display: grid; place-items: center; aspect-ratio: 1; min-width: 0}
+.board .light {background: var(--light)}
+.board .dark {background: var(--dark)}
+.board .last {background: var(--last)}
+.board button:nth-child(1) {border-top-left-radius: 1.1rem}
+.board button:nth-child(8) {border-top-right-radius: 1.1rem}
+.board button:nth-child(57) {border-bottom-left-radius: 1.1rem}
+.board button:nth-child(64) {border-bottom-right-radius: 1.1rem}
+.board img {width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 2px 1px #0b111d40)}
+.board button:focus-visible {outline: 4px solid #e5701c; outline-offset: -4px; z-index: 2}
+.board .chosen,.board .tip {background: #8fd3f5}
+.board .can::after {content: ''; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: #10203357}
+.board .can:has(img)::after {width: 92%; height: 92%; background: none; border: .3rem solid #1020336b}
+.board .check {background: radial-gradient(#ff3b30, #ff3b3055 75%), var(--light)}
+.board .mated {background: #d63a32}
+.board .mated img {animation: shake .5s}
+.board .wave {animation: wave .8s both}
+.board.won {border-color: #f0862c; box-shadow: 0 0 0 1px #ff9a3d, 0 0 60px #ff7a2688, 0 30px 70px -14px #3a260866}
+.board.locked button {cursor: default}
+
+/* Streaks */
+.streaks {background: linear-gradient(180deg, #1f2b46, #0e1626); color: #f8f1e0}
+.streaks .lead {color: #c3c7d1; margin-top: 1.3rem}
+.fire {width: min(100%, 38rem, (100svh - 7rem) * .93)}
+.fire video {width: 100%; mask: linear-gradient(90deg, #0000, #000 3%, #000 97%, #0000), linear-gradient(#0000, #000 4%, #000 96%, #0000); mask-composite: intersect}
+.states {display: inline-flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 2.2rem; font-size: 1.15rem; font-weight: 800}
+.states button {min-width: 4rem; min-height: 3.5rem; border-radius: 1.15rem; font-size: 1.35rem; font-weight: 950; color: #f8d276; background: #32436a; box-shadow: 0 5px 0 #131c30; transition: translate .12s, box-shadow .12s, background-color .15s, color .15s}
+.states button:hover {background: #3e5180}
+.states button:active,.states button[aria-pressed=true] {translate: 0 4px; box-shadow: 0 1px 0 #131c30}
+.states button[aria-pressed=true] {color: #141d2f; background: #ff9a3d}
+.states span {margin-left: .4rem}
+.pause {display: block; min-height: 2.75rem; margin-top: 1.6rem; font-weight: 700; color: #c3c7d1; text-decoration: underline; text-underline-offset: .25em}
+.pause:hover {color: #fff}
+
+.analysis {background: var(--page)}
+.analysis .phone,.stats .phone {justify-self: center; width: min(100%, 20.5rem, (100svh - 7rem) * .46)}
+dl {margin-top: 1.6rem}
+dl div {padding-block: 1.15rem; border-bottom: 1px solid var(--line)}
+dl div:last-child {border: 0; padding-bottom: 0}
+dt {font-size: 1.4rem; font-weight: 900; letter-spacing: -.02em}
+dd {margin-top: .15rem; font-size: 1.12rem; color: var(--text)}
+
+/* Gold in both looks */
+.stats {color: #18243d; background: linear-gradient(170deg, #f8d276, #eab247)}
+.stats .lead {color: #463817; margin-top: 1.3rem}
+
+.questions {background: var(--soft)}
+.questions .split {align-items: start}
+.questions .lead {margin-block: 1.3rem 1.8rem}
+details {border-bottom: 1px solid var(--line)}
+summary {list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.15rem; font-size: 1.3rem; font-weight: 850; letter-spacing: -.02em; line-height: 1.3}
+summary:hover {color: var(--accent)}
+summary::-webkit-details-marker {display: none}
+summary::after {content: ''; flex: none; width: .55rem; height: .55rem; margin: -.3em .4rem 0 0; border: solid; border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate .2s}
+details[open] summary::after {rotate: 225deg; margin-top: .3em}
+details p {padding-bottom: 1.3rem; max-width: 36em; font-size: 1.1rem; color: var(--text)}
+
+/* The end */
+footer.closing {display: grid; min-height: max(100svh, 40rem); background: var(--field)}
+.closing > .wrap {display: grid; grid-template-rows: 1fr auto}
+.close {align-self: center; display: grid; justify-items: center; text-align: center; padding-block: 5rem 3rem}
+.close img {width: 13.5rem; height: 13.5rem; margin-bottom: 1.8rem; border-radius: 50%; box-shadow: 0 0 0 .5rem #fff7dd59, 0 30px 60px -10px #3a260855}
+.close h2 {font-size: clamp(3rem, 7vw, 6rem)}
+.close p {font-size: 1.3rem; color: var(--text); margin-block: 1rem 1.9rem}
+.legal {display: flex; align-items: center; justify-content: space-between; min-height: 5.5rem}
+footer.plain {border-top: 1px solid var(--line)}
+
+/* Guides */
+.guide {width: min(100% - 2 * var(--gutter), 43rem); margin: 0 auto; padding-block: 9rem 7rem; line-height: 1.65; overflow-wrap: anywhere; font-size: 1.12rem; color: var(--text)}
+.guide h1,.guide h2,.guide strong {color: var(--ink)}
+.guide strong {font-weight: 850}
+.guide h1 {font-size: clamp(2.8rem, 7vw, 4.6rem); margin-bottom: 1.4rem}
+.guide h2 {font-size: 1.95rem; margin-top: 3.2rem; line-height: 1.15; scroll-margin-top: 2rem}
+.guide p,.guide li {margin-top: 1rem}
+.guide ol {padding-left: 1.25em}
+.guide li::marker {font-weight: 850; color: var(--accent)}
+
+@media (max-width: 64rem) {
+  .split,.try .split {grid-template-columns: minmax(0, 1fr); gap: 2.6rem}
+  section {min-height: 0; padding-block: 5.5rem}
+  .hero {padding-block: 7.5rem 0}
+  .pitch {text-align: center}
+  .pitch .lead {margin-inline: auto}
+  .pitch .actions {justify-content: center}
+  .phones {height: 34rem; min-height: 0; width: min(100%, 36rem); margin-inline: auto}
+  .phones .front {top: 1rem; right: 0}
+  .phones .back {top: 5rem; right: auto; left: 0}
+  .board,.fire {justify-self: center; width: min(100%, 38rem)}
+  .streaks .fire {order: 1}
+  .stats .phone {order: 1}
+  .screen {width: 100%; min-width: 0}
+}
+@media (max-width: 47rem) {
+  :root {--bar: 4.8rem}
+  section {padding-block: 4.6rem}
+  .bar nav {display: none}
+  .hero {padding-block: 6.4rem 0}
+  h1 {font-size: clamp(2.9rem, 13.5vw, 4.4rem)}
+  .pitch .actions .button {flex: 1 1 100%}
+  .phones {height: 27rem}
+  .phones .phone {width: 15.5rem; border-width: .42rem; border-radius: 2.7rem}
+  .phones .phone img {border-radius: 2.3rem}
+  .phones .front {right: -.6rem}
+  .phones .back {left: -.6rem}
+  .screen {border-radius: .9rem}
+  .play {left: .6rem; bottom: .8rem; min-height: 2.75rem; padding: 0 1.1rem 0 .9rem; border-radius: .9rem; font-size: 1rem; gap: .5rem}
+  .play svg {width: 1.1rem}
+  .try .split {gap: 1.8rem}
+  .status {margin-block: 1.5rem 1.2rem}
+  .board {width: calc(100% + 1.4rem); margin-inline: -.7rem; border-width: .4rem; border-radius: 1.2rem}
+  .board button:nth-child(1) {border-top-left-radius: .8rem}
+  .board button:nth-child(8) {border-top-right-radius: .8rem}
+  .board button:nth-child(57) {border-bottom-left-radius: .8rem}
+  .board button:nth-child(64) {border-bottom-right-radius: .8rem}
+  .states {gap: .45rem}
+  .states button {min-width: 3.3rem; min-height: 3.1rem; font-size: 1.2rem}
+  .close {padding-block: 5rem 2rem}
+  .close .button {width: 100%}
+  .legal {flex-direction: column; padding-block: 1.5rem; gap: .5rem}
+  .legal nav {flex-wrap: wrap; justify-content: center; column-gap: 1.4rem}
+  .guide {padding-block: 7rem 4.5rem; font-size: 1.07rem}
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {scroll-behavior: smooth}
+  .pitch > * {animation: arrive .8s cubic-bezier(.2,.8,.2,1) backwards}
+  .pitch > :nth-child(2) {animation-delay: .06s}
+  .pitch > :nth-child(3) {animation-delay: .12s}
+  .pitch > :nth-child(4) {animation-delay: .18s}
+  .phones .phone {animation: rise 1.1s cubic-bezier(.2,.8,.2,1) backwards .08s}
+  .phones .back {animation-delay: .2s}
+}
+@media (prefers-reduced-motion: reduce) {
+  *,::before,::after {transition: none !important; animation: none !important}
+}
+/* Move only, never hide: a slow page still shows its headline at once. */
+@keyframes arrive {from {translate: 0 1.4rem}}
+@keyframes rise {from {translate: 0 6rem; rotate: 0deg}}
+@keyframes hop {40% {translate: 0 -.8rem; rotate: -8deg}}
+@keyframes shake {20%,60% {translate: -.35rem 0} 40%,80% {translate: .35rem 0}}
+@keyframes wave {30% {background: #f4c763}}

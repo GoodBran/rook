@@ -1,0 +1,111 @@
+<section class="hero" aria-labelledby="intro">
+  <div class="wrap split">
+    <div class="pitch">
+      <h1 id="intro">Chess puzzles for iPhone</h1>
+      <p class="lead">Solve 30,000 positions from real games. Each win in a row makes the fire on your board grow, and Stockfish can check any move you try.</p>
+      <div class="actions">
+        <a class="button" href="#film">Watch the film</a>
+        <a class="button quiet" href="#puzzle">Try a puzzle</a>
+      </div>
+      <p class="facts">In private testing, for iOS 17 or later</p>
+    </div>
+    <div class="phones">
+      <picture class="phone back"><source srcset="/images/stats-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/stats.webp" width="760" height="1652" alt="Rook’s stats: a puzzle rating of 1746 that has climbed over 213 puzzles, and a list of tactics from strongest to weakest."></picture>
+      <picture class="phone front"><source srcset="/images/play-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/play.webp" width="760" height="1652" fetchpriority="high" alt="A puzzle in Rook with White to move. The streak is 7, and flames run along the top of the board."></picture>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film" aria-labelledby="film-title">
+  <div class="wrap">
+    <h2 id="film-title">Rook in 26 seconds</h2>
+    <div class="screen">
+      <video id="player" width="1920" height="1080" preload="none" playsinline poster="/film/poster.webp" data-src="/film/rook.mp4?v={{stamp}}" aria-label="Film: White finds mate in two and the Rook logo appears. The app then shows its 30,000 puzzles, a streak that sets the board on fire, move grades from Brilliant to Blunder, analysis with Stockfish and a rising rating, all of it offline."></video>
+      <a class="play" id="play" href="/film/rook.mp4">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.2v15.6a1 1 0 0 0 1.5.86l13-7.8a1 1 0 0 0 0-1.72l-13-7.8A1 1 0 0 0 7 4.2Z"/></svg>
+        <span>Play with sound</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="puzzle" aria-labelledby="puzzle-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="puzzle-title">Puzzle 1: mate in two</h2>
+      <p class="lead">You play White. Tap a piece, then tap where it should go.</p>
+      <div class="status" id="status" role="status">
+        <img src="/images/mark.svg" width="64" height="64" alt="">
+        <p><b>White to move</b><span>Black’s bishop just took on f4</span></p>
+      </div>
+      <div class="actions">
+        <button class="button quiet" id="hint">Hint</button>
+        <button class="button quiet" id="again" hidden>Play it again</button>
+      </div>
+    </div>
+    <div class="board" id="board" role="group" aria-label="Chessboard">{{squares}}</div>
+  </div>
+</section>
+
+<section class="streaks" id="streaks" aria-labelledby="streaks-title">
+  <div class="wrap split">
+    <div class="fire" id="fire">
+      <video data-streak="1" width="900" height="962" muted loop playsinline preload="none" poster="/images/fire-1.webp" src="/images/fire-1.mp4" aria-label="A small flame on the board’s frame" hidden></video>
+      <video data-streak="10" width="900" height="962" muted loop playsinline preload="none" poster="/images/fire-10.webp" src="/images/fire-10.mp4" aria-label="Flames along the whole top of the board"></video>
+      <video data-streak="25" width="900" height="962" muted loop playsinline preload="none" poster="/images/fire-25.webp" src="/images/fire-25.mp4" aria-label="Taller flames, with the board’s frame glowing orange" hidden></video>
+      <video data-streak="50" width="900" height="962" muted loop playsinline preload="none" poster="/images/fire-50.webp" src="/images/fire-50.mp4" aria-label="The tallest flames, throwing sparks" hidden></video>
+    </div>
+    <div>
+      <h2 id="streaks-title">A streak sets the board on fire</h2>
+      <p class="lead">Solve a puzzle on your first try and a flame catches on the frame. Keep going and it spreads. One mistake or hint puts it out.</p>
+      <div class="states" role="group" aria-label="Puzzles in a row">
+        <button aria-pressed="false" data-streak="1">1</button>
+        <button aria-pressed="true" data-streak="10">10</button>
+        <button aria-pressed="false" data-streak="25">25</button>
+        <button aria-pressed="false" data-streak="50">50</button>
+        <span>in a row</span>
+      </div>
+      <button class="pause" id="pause">Pause the fire</button>
+    </div>
+  </div>
+</section>
+
+<section class="analysis" id="analysis" aria-labelledby="analysis-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="analysis-title">Stockfish answers any move</h2>
+      <dl>
+        <div><dt>Try your own idea</dt><dd>Play a different move and Stockfish replies, so you can see why it fails or works.</dd></div>
+        <div><dt>Get every move graded</dt><dd>Your moves earn one of nine badges, from Brilliant to Blunder.</dd></div>
+        <div><dt>Take it on a flight</dt><dd>The puzzles and the engine are stored on your iPhone, so airplane mode changes nothing.</dd></div>
+      </dl>
+    </div>
+    <picture class="phone"><source srcset="/images/analysis-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/analysis.webp" width="760" height="1652" loading="lazy" alt="Analysis in Rook: Stockfish sees mate in two, and an arrow shows the knight taking on f6."></picture>
+  </div>
+</section>
+
+<section class="stats" id="stats" aria-labelledby="stats-title">
+  <div class="wrap split">
+    <picture class="phone"><source srcset="/images/stats.webp" media="(prefers-color-scheme: dark)"><img src="/images/stats-dark.webp" width="760" height="1652" loading="lazy" alt="Stats in Rook: a rating chart, then forks at 148 points above it and loose pieces at 184 below, with a button to practice loose pieces."></picture>
+    <div>
+      <h2 id="stats-title">Your rating, tactic by tactic</h2>
+      <p class="lead">Every puzzle has a Lichess rating, so each result moves yours. Rook compares your forks, pins, sacrifices and more, then finds unseen puzzles for the weakest one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="questions" id="questions" aria-labelledby="questions-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="questions-title">Questions about Rook</h2>
+      <p class="lead">The support page covers streaks, ratings, analysis and moving your progress.</p>
+      <a class="button quiet" href="/support/">Read the support page</a>
+    </div>
+    <div>
+      <details open><summary>Can I download Rook today?</summary><p>Not yet. Rook is in private testing and isn’t on the App Store.</p></details>
+      <details><summary>Where do the puzzles come from?</summary><p>From the <a href="https://database.lichess.org/#puzzles">Lichess open database</a>, which collects positions from games played there. Rook includes 30,000 of them.</p></details>
+      <details><summary>Does it need an account or a connection?</summary><p>No. The app makes no network requests, and your progress stays on your iPhone. <a href="/privacy/">Read the privacy page</a>.</p></details>
+      <details><summary>What happened to Knightfall?</summary><p>Knightfall was the browser version of this game, and Rook replaces it. If your installed copy still opens, you can <a href="/support/#knightfall">bring your progress along</a>.</p></details>
+    </div>
+  </div>
+</section>

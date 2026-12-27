@@ -1,0 +1,32 @@
+# A 404 is served at the requested URL, so preserve the original content on every path.
+/*
+  Cache-Control: no-transform
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=()
+  Referrer-Policy: no-referrer
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/support/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacy/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+/images/*
+  Cache-Control: public, max-age=86400
+
+/pieces/*
+  Cache-Control: public, max-age=604800
+
+/film/*
+  Cache-Control: public, max-age=604800
