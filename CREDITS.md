@@ -6,5 +6,6 @@
 - Chess rules by Jeff Hlywa and chess.js contributors (BSD-2-Clause).
 - Rook icon and launch mark drawn in SVG. Controls and badges use Apple's SF Symbols.
 - [Chess pieces.wav by simone_ds](https://freesound.org/people/simone_ds/sounds/366065/) on Freesound, CC0. Edited and mixed for moves, captures and the attacks of the original musical cues in scripts/audio.py.
+- The website and film use [Nunito](https://github.com/googlefonts/nunito) by The Nunito Project Authors, [SIL Open Font License](site/public/fonts/OFL.txt).
 
 The app includes the license texts under **Settings → How to play & credits → Credits & licenses**.
