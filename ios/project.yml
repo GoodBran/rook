@@ -1,4 +1,4 @@
-name: Knightfall
+name: Rook
 options:
   bundleIdPrefix: com.goodbran
   deploymentTarget:
@@ -11,14 +11,13 @@ settings:
     DEVELOPMENT_TEAM: FZ2K2K5TEJ
     GENERATE_INFOPLIST_FILE: YES
 targets:
-  Knightfall:
-    productName: Rook
+  Rook:
     type: application
     platform: iOS
     sources:
-      - path: Knightfall
-      - path: ../public/puzzles.json
-      - path: ../public/audio
+      - path: Rook
+      - path: Resources/puzzles.json
+      - path: Resources/audio
         type: folder
     postBuildScripts:
       - name: Bundle chess rules and offline Stockfish
@@ -27,36 +26,36 @@ targets:
     settings:
       base:
         PRODUCT_NAME: Rook
-        PRODUCT_MODULE_NAME: Knightfall
-        PRODUCT_BUNDLE_IDENTIFIER: com.goodbran.knightfall
+        PRODUCT_MODULE_NAME: Rook
+        PRODUCT_BUNDLE_IDENTIFIER: com.goodbran.rook
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "3"
-        INFOPLIST_FILE: Knightfall/Info.plist
+        CURRENT_PROJECT_VERSION: "4"
+        INFOPLIST_FILE: Rook/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Rook
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.puzzle-games
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
-  KnightfallTests:
+  RookTests:
     type: bundle.unit-test
     platform: iOS
     sources: [Tests]
     dependencies:
-      - target: Knightfall
-  KnightfallUITests:
+      - target: Rook
+  RookUITests:
     type: bundle.ui-testing
     platform: iOS
     sources: [UITests]
     dependencies:
-      - target: Knightfall
+      - target: Rook
 schemes:
-  Knightfall:
+  Rook:
     build:
       targets:
-        Knightfall: all
+        Rook: all
     test:
       targets:
-        - KnightfallTests
-        - KnightfallUITests
+        - RookTests
+        - RookUITests

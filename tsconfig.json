@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "strict": true,
@@ -10,8 +14,13 @@
     "noEmit": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    "jsx": "react-jsx",
-    "types": ["vite/client", "node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["src", "tests", "ios/Shared", "vite.config.ts"]
+  "include": [
+    "core",
+    "tests",
+    "ios/Shared"
+  ]
 }

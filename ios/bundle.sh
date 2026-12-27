@@ -5,7 +5,7 @@ cd "$SRCROOT/.."
 out="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
 esbuild=node_modules/.bin/esbuild
 if [ ! -x "$esbuild" ]; then
-  echo 'error: Run npm ci in the Knightfall repository before building the iPhone app.'
+  echo 'error: Run npm ci in the Rook repository before building the iPhone app.'
   exit 1
 fi
 "$esbuild" ios/Shared/game.ts --bundle --target=safari17 --global-name=GameCore --outfile="$out/game.js"
@@ -14,7 +14,7 @@ fi
 # Embed the worker and its WASM so WebKit only needs this one local file.
 stockfish=node_modules/stockfish/bin/stockfish-19-lite-single
 test -s "$stockfish.js" && test -s "$stockfish.wasm" || {
-  echo 'error: Missing Stockfish worker or WASM. Run npm ci in the Knightfall repository.'
+  echo 'error: Missing Stockfish worker or WASM. Run npm ci in the Rook repository.'
   exit 1
 }
 {

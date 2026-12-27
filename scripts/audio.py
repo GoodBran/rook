@@ -1,4 +1,4 @@
-"""Rebuild Knightfall's offline foley and short musical cues with NumPy and ffmpeg.
+"""Rebuild Rook's offline foley and short musical cues with NumPy and ffmpeg.
 
 Use python3 scripts/audio.py [chess-pieces.mp3]. The optional file is the
 HQ preview of "chess pieces.wav" by simone_ds, CC0, freesound.org/s/366065/.
@@ -16,8 +16,8 @@ import wave
 
 import numpy as np
 
-DEST = Path(__file__).resolve().parents[1] / "public/audio"
-STEPS = Path(__file__).resolve().parents[1] / "ios/Knightfall/Sounds"
+DEST = Path(__file__).resolve().parents[1] / "ios/Resources/audio"
+STEPS = Path(__file__).resolve().parents[1] / "ios/Rook/Sounds"
 URL = "https://cdn.freesound.org/previews/366/366065_6040409-hq.mp3"
 DIGEST = "4ea4585c3a13884cca243660f1fc2796809a2b5f2f02a8921bf21d9bc0f0d187"
 RATE = 32000
@@ -49,7 +49,7 @@ def recording():
     if len(sys.argv) > 1:
         raw = Path(sys.argv[1]).read_bytes()
     else:
-        with urlopen(Request(URL, headers={"User-Agent": "Knightfall audio renderer"}), timeout=40) as f:
+        with urlopen(Request(URL, headers={"User-Agent": "Rook audio renderer"}), timeout=40) as f:
             raw = f.read()
     if hashlib.sha256(raw).hexdigest() != DIGEST:
         raise ValueError("Recording has changed. Check the source and onset times before cutting.")

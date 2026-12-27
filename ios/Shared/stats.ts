@@ -1,6 +1,6 @@
 // What the player's results say about them. Each puzzle is an opponent with a
 // Lichess rating, so a miss on a hard puzzle costs little and an easy one a lot.
-import type { Entry, Progress, Puzzle, RecordItem, Result, Round } from '../../src/game'
+import type { Entry, Progress, Puzzle, RecordItem, Result, Round } from '../../core/game'
 
 // Result, then when it finished (Unix seconds) and how long it took (seconds).
 // Results from before the log existed have neither. Tuples keep the file small.

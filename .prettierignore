@@ -1,6 +1,6 @@
 dist
 node_modules
-public
-.cloudflare
+ios/Resources
+site
 test-results
 package-lock.json

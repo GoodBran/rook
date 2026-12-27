@@ -1,0 +1,689 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B01FC45A9EB4260E490E6C3 /* collect2.wav in Resources */ = {isa = PBXBuildFile; fileRef = E0E13A3FC66D3E957AFC9E1F /* collect2.wav */; };
+		0D3F610ED47937935A6D5E8D /* TransferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47FB03BD82FC617BEA8E7B45 /* TransferView.swift */; };
+		0EC6A92A97077D9FDCEF641C /* collect3.wav in Resources */ = {isa = PBXBuildFile; fileRef = E96050B38F61B81CEFCEBDF6 /* collect3.wav */; };
+		12444A9BA3BFA2D5E6ACD6D9 /* heat2.wav in Resources */ = {isa = PBXBuildFile; fileRef = 91B5727DD6883726E85268DD /* heat2.wav */; };
+		1DE99CBB7565D2C23856F594 /* PlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC348A3616314415F1CC169C /* PlayView.swift */; };
+		26E59C80813CFDB38DD08AB0 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2FBF1FD77ABCA02FB5E90D /* Preferences.swift */; };
+		397D69FB9B168D125C2F3B3E /* Panels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0BD0762F5239D9B8B4E272 /* Panels.swift */; };
+		39EFE8B2CB509BDF776C78C6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 063D4D7B2F867E2BEB6C6291 /* PrivacyInfo.xcprivacy */; };
+		456BACA91E02213B7646DB50 /* BadgeEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3275F8C274A70AB53138386A /* BadgeEffects.swift */; };
+		48E17EA34AD4BFBCEE4D10AD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97214EC09E35CDBDD2DDD538 /* Assets.xcassets */; };
+		4AE4B1E076984151A6E620CE /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8DFEF8E3AF5BA4E2553EA82 /* Game.swift */; };
+		51A4906699659714C13FA017 /* Heat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E100F1838948B4782D90B2E /* Heat.swift */; };
+		553F8FB924767F3638929E1B /* GameCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95F32CAA7C23B562EA33452B /* GameCore.swift */; };
+		75E967932F0EF8DF3B650A01 /* heat1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 440D1FD4C0D54C2D7B2A624E /* heat1.wav */; };
+		7970B681734882AC0A5735D9 /* audio in Resources */ = {isa = PBXBuildFile; fileRef = 8F6E03070BEA4070201B1A7D /* audio */; };
+		79B7D410DADFD6ABE470778C /* RookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F03BC59836F6E5987CE5DD /* RookTests.swift */; };
+		8A3B45CEE339B663057B3796 /* douse.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0EED99C5442C800199601BAF /* douse.wav */; };
+		9576516E57C60F24F26AEA7B /* AnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F185FE5351CE76184FD9164 /* AnalysisView.swift */; };
+		9607AFA365E7E4BF83FE6B19 /* collect1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2E95E4EE78BE05BAEDC7EC90 /* collect1.wav */; };
+		9770DEA0818B9B1D62669742 /* step1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 540440F0E612A96284567843 /* step1.wav */; };
+		9C1B94B6D85CB5E9E952BF5C /* puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = EAE55F05E04A9D842AFB2575 /* puzzles.json */; };
+		9F91A331CAC29D7B1CFE643C /* Stockfish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6E2E45D32729518108A053 /* Stockfish.swift */; };
+		A3AAECC619E04439600AF2F4 /* RookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6FFAD5D30C5EE99BA926C5 /* RookApp.swift */; };
+		A58D1309D7B3E2EC837C1BD6 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A20F770A4A5C3B49E3ABA3 /* Theme.swift */; };
+		B1279F2F22FB3BA24AE3976C /* step3.wav in Resources */ = {isa = PBXBuildFile; fileRef = C2212B15267EAA67EB78B101 /* step3.wav */; };
+		B1A2741110427E7F24372498 /* Effects.swift in Sources */ = {isa = PBXBuildFile; fileRef = F901D42AF8D89047D10A79D9 /* Effects.swift */; };
+		B303237BE156573ACFE23E8B /* brilliant.wav in Resources */ = {isa = PBXBuildFile; fileRef = ED3E08C7349AAEC577E73C62 /* brilliant.wav */; };
+		B8C734200C11AFFE5C74741B /* RookUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2845C8F6973D3CD142523DC /* RookUITests.swift */; };
+		C056FCDB51B143CE5C8F540B /* Rook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 931370D77D52E43C659099F4 /* Rook.swift */; };
+		C3D0E50E7678DF5C7AA82F4C /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0255F073C6DBDBC244F6FD9 /* StatsView.swift */; };
+		C765DCD2753366B18C4DDF4C /* heat3.wav in Resources */ = {isa = PBXBuildFile; fileRef = 4901B4057302AFD79485E136 /* heat3.wav */; };
+		C96C653E708F05D12EC7C99E /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = 759144678DC25FDD6B925369 /* Board.swift */; };
+		D4384C1A2EBC44F50A226256 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D8533943510ACB69B9237B6 /* Components.swift */; };
+		DB0738B27552F23687FBB499 /* step2.wav in Resources */ = {isa = PBXBuildFile; fileRef = E464C7A186A134249BA43725 /* step2.wav */; };
+		E71C826AE3626104543BC124 /* great.wav in Resources */ = {isa = PBXBuildFile; fileRef = B00A8C163DFB8A2B60392FD9 /* great.wav */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		28B62EB748618658CD3481F3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8551ED3D5A86D0D7BBCB0C85 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BECEADD2309FE9E37792DF18;
+			remoteInfo = Rook;
+		};
+		9820E2B22093E9F4E08BFAE1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8551ED3D5A86D0D7BBCB0C85 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BECEADD2309FE9E37792DF18;
+			remoteInfo = Rook;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		063D4D7B2F867E2BEB6C6291 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0EED99C5442C800199601BAF /* douse.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = douse.wav; sourceTree = "<group>"; };
+		2970A475DCF3F26A17C649E2 /* Rook.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Rook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2E95E4EE78BE05BAEDC7EC90 /* collect1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = collect1.wav; sourceTree = "<group>"; };
+		30A20F770A4A5C3B49E3ABA3 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		3275F8C274A70AB53138386A /* BadgeEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeEffects.swift; sourceTree = "<group>"; };
+		3F185FE5351CE76184FD9164 /* AnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisView.swift; sourceTree = "<group>"; };
+		440D1FD4C0D54C2D7B2A624E /* heat1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = heat1.wav; sourceTree = "<group>"; };
+		47FB03BD82FC617BEA8E7B45 /* TransferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferView.swift; sourceTree = "<group>"; };
+		4901B4057302AFD79485E136 /* heat3.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = heat3.wav; sourceTree = "<group>"; };
+		4B0BD0762F5239D9B8B4E272 /* Panels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panels.swift; sourceTree = "<group>"; };
+		540440F0E612A96284567843 /* step1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = step1.wav; sourceTree = "<group>"; };
+		5D8533943510ACB69B9237B6 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		65F03BC59836F6E5987CE5DD /* RookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RookTests.swift; sourceTree = "<group>"; };
+		6E100F1838948B4782D90B2E /* Heat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Heat.swift; sourceTree = "<group>"; };
+		6E388F1780F533AE23989AEE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		759144678DC25FDD6B925369 /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
+		8A6E2E45D32729518108A053 /* Stockfish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stockfish.swift; sourceTree = "<group>"; };
+		8C2FBF1FD77ABCA02FB5E90D /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		8F6E03070BEA4070201B1A7D /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = audio; path = Resources/audio; sourceTree = SOURCE_ROOT; };
+		91B5727DD6883726E85268DD /* heat2.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = heat2.wav; sourceTree = "<group>"; };
+		931370D77D52E43C659099F4 /* Rook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rook.swift; sourceTree = "<group>"; };
+		95F32CAA7C23B562EA33452B /* GameCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCore.swift; sourceTree = "<group>"; };
+		97214EC09E35CDBDD2DDD538 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A0255F073C6DBDBC244F6FD9 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		B00A8C163DFB8A2B60392FD9 /* great.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = great.wav; sourceTree = "<group>"; };
+		B8DFEF8E3AF5BA4E2553EA82 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		C2212B15267EAA67EB78B101 /* step3.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = step3.wav; sourceTree = "<group>"; };
+		C2845C8F6973D3CD142523DC /* RookUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RookUITests.swift; sourceTree = "<group>"; };
+		CE53483296E70F63627FCE2B /* RookTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DC348A3616314415F1CC169C /* PlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayView.swift; sourceTree = "<group>"; };
+		E0E13A3FC66D3E957AFC9E1F /* collect2.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = collect2.wav; sourceTree = "<group>"; };
+		E464C7A186A134249BA43725 /* step2.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = step2.wav; sourceTree = "<group>"; };
+		E4F6614BF8F67D2D3B71B694 /* RookUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RookUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E96050B38F61B81CEFCEBDF6 /* collect3.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = collect3.wav; sourceTree = "<group>"; };
+		EAE55F05E04A9D842AFB2575 /* puzzles.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = puzzles.json; sourceTree = "<group>"; };
+		EC6FFAD5D30C5EE99BA926C5 /* RookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RookApp.swift; sourceTree = "<group>"; };
+		ED3E08C7349AAEC577E73C62 /* brilliant.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = brilliant.wav; sourceTree = "<group>"; };
+		F901D42AF8D89047D10A79D9 /* Effects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Effects.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		3B84888C46C0502477C50D82 = {
+			isa = PBXGroup;
+			children = (
+				7D118B4773FB6E4B8F243890 /* Resources */,
+				AFE1BEAE030CAE3C133167A1 /* Rook */,
+				4BC284657011B1089CB0F3F9 /* Tests */,
+				74D1A0E08FF24BFAAC736D60 /* UITests */,
+				9BF2CF96022C225E7F35AC3D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4BC284657011B1089CB0F3F9 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				65F03BC59836F6E5987CE5DD /* RookTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		74D1A0E08FF24BFAAC736D60 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				C2845C8F6973D3CD142523DC /* RookUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		7D118B4773FB6E4B8F243890 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8F6E03070BEA4070201B1A7D /* audio */,
+				EAE55F05E04A9D842AFB2575 /* puzzles.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		9BF2CF96022C225E7F35AC3D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2970A475DCF3F26A17C649E2 /* Rook.app */,
+				CE53483296E70F63627FCE2B /* RookTests.xctest */,
+				E4F6614BF8F67D2D3B71B694 /* RookUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AFE1BEAE030CAE3C133167A1 /* Rook */ = {
+			isa = PBXGroup;
+			children = (
+				3F185FE5351CE76184FD9164 /* AnalysisView.swift */,
+				97214EC09E35CDBDD2DDD538 /* Assets.xcassets */,
+				3275F8C274A70AB53138386A /* BadgeEffects.swift */,
+				759144678DC25FDD6B925369 /* Board.swift */,
+				5D8533943510ACB69B9237B6 /* Components.swift */,
+				F901D42AF8D89047D10A79D9 /* Effects.swift */,
+				B8DFEF8E3AF5BA4E2553EA82 /* Game.swift */,
+				95F32CAA7C23B562EA33452B /* GameCore.swift */,
+				6E100F1838948B4782D90B2E /* Heat.swift */,
+				6E388F1780F533AE23989AEE /* Info.plist */,
+				4B0BD0762F5239D9B8B4E272 /* Panels.swift */,
+				DC348A3616314415F1CC169C /* PlayView.swift */,
+				8C2FBF1FD77ABCA02FB5E90D /* Preferences.swift */,
+				063D4D7B2F867E2BEB6C6291 /* PrivacyInfo.xcprivacy */,
+				931370D77D52E43C659099F4 /* Rook.swift */,
+				EC6FFAD5D30C5EE99BA926C5 /* RookApp.swift */,
+				A0255F073C6DBDBC244F6FD9 /* StatsView.swift */,
+				8A6E2E45D32729518108A053 /* Stockfish.swift */,
+				30A20F770A4A5C3B49E3ABA3 /* Theme.swift */,
+				47FB03BD82FC617BEA8E7B45 /* TransferView.swift */,
+				C959BA51F42429DD9FEE30C2 /* Sounds */,
+			);
+			path = Rook;
+			sourceTree = "<group>";
+		};
+		C959BA51F42429DD9FEE30C2 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				ED3E08C7349AAEC577E73C62 /* brilliant.wav */,
+				2E95E4EE78BE05BAEDC7EC90 /* collect1.wav */,
+				E0E13A3FC66D3E957AFC9E1F /* collect2.wav */,
+				E96050B38F61B81CEFCEBDF6 /* collect3.wav */,
+				0EED99C5442C800199601BAF /* douse.wav */,
+				B00A8C163DFB8A2B60392FD9 /* great.wav */,
+				440D1FD4C0D54C2D7B2A624E /* heat1.wav */,
+				91B5727DD6883726E85268DD /* heat2.wav */,
+				4901B4057302AFD79485E136 /* heat3.wav */,
+				540440F0E612A96284567843 /* step1.wav */,
+				E464C7A186A134249BA43725 /* step2.wav */,
+				C2212B15267EAA67EB78B101 /* step3.wav */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9ABF6EC8B2D911CBA6603E8F /* RookTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2E01152453FD3DA0BCEE47A9 /* Build configuration list for PBXNativeTarget "RookTests" */;
+			buildPhases = (
+				9C47E39E6BDC41D6DC0824A2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CB6D45E3F74202306D12973F /* PBXTargetDependency */,
+			);
+			name = RookTests;
+			packageProductDependencies = (
+			);
+			productName = RookTests;
+			productReference = CE53483296E70F63627FCE2B /* RookTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A44A0C7B0456666CE22A4E26 /* RookUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 611018AF4C4D8A9C57600515 /* Build configuration list for PBXNativeTarget "RookUITests" */;
+			buildPhases = (
+				2C3CCBFB2B2FCDE498E97415 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A0FADBE11254D3EC424F91DE /* PBXTargetDependency */,
+			);
+			name = RookUITests;
+			packageProductDependencies = (
+			);
+			productName = RookUITests;
+			productReference = E4F6614BF8F67D2D3B71B694 /* RookUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		BECEADD2309FE9E37792DF18 /* Rook */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A686D95BA99B938A4E66840 /* Build configuration list for PBXNativeTarget "Rook" */;
+			buildPhases = (
+				6E9B796607D72A98BF78B29B /* Sources */,
+				33C754E912A2C26EA0AE5394 /* Resources */,
+				187EF7BF84D1E73429A1BD07 /* Bundle chess rules and offline Stockfish */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Rook;
+			packageProductDependencies = (
+			);
+			productName = Rook;
+			productReference = 2970A475DCF3F26A17C649E2 /* Rook.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8551ED3D5A86D0D7BBCB0C85 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					9ABF6EC8B2D911CBA6603E8F = {
+						DevelopmentTeam = FZ2K2K5TEJ;
+						ProvisioningStyle = Automatic;
+					};
+					A44A0C7B0456666CE22A4E26 = {
+						DevelopmentTeam = FZ2K2K5TEJ;
+						ProvisioningStyle = Automatic;
+						TestTargetID = BECEADD2309FE9E37792DF18;
+					};
+					BECEADD2309FE9E37792DF18 = {
+						DevelopmentTeam = FZ2K2K5TEJ;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8D92C9375EB3AAE1CAF52C4A /* Build configuration list for PBXProject "Rook" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3B84888C46C0502477C50D82;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BECEADD2309FE9E37792DF18 /* Rook */,
+				9ABF6EC8B2D911CBA6603E8F /* RookTests */,
+				A44A0C7B0456666CE22A4E26 /* RookUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		33C754E912A2C26EA0AE5394 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48E17EA34AD4BFBCEE4D10AD /* Assets.xcassets in Resources */,
+				39EFE8B2CB509BDF776C78C6 /* PrivacyInfo.xcprivacy in Resources */,
+				7970B681734882AC0A5735D9 /* audio in Resources */,
+				B303237BE156573ACFE23E8B /* brilliant.wav in Resources */,
+				9607AFA365E7E4BF83FE6B19 /* collect1.wav in Resources */,
+				0B01FC45A9EB4260E490E6C3 /* collect2.wav in Resources */,
+				0EC6A92A97077D9FDCEF641C /* collect3.wav in Resources */,
+				8A3B45CEE339B663057B3796 /* douse.wav in Resources */,
+				E71C826AE3626104543BC124 /* great.wav in Resources */,
+				75E967932F0EF8DF3B650A01 /* heat1.wav in Resources */,
+				12444A9BA3BFA2D5E6ACD6D9 /* heat2.wav in Resources */,
+				C765DCD2753366B18C4DDF4C /* heat3.wav in Resources */,
+				9C1B94B6D85CB5E9E952BF5C /* puzzles.json in Resources */,
+				9770DEA0818B9B1D62669742 /* step1.wav in Resources */,
+				DB0738B27552F23687FBB499 /* step2.wav in Resources */,
+				B1279F2F22FB3BA24AE3976C /* step3.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		187EF7BF84D1E73429A1BD07 /* Bundle chess rules and offline Stockfish */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle chess rules and offline Stockfish";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "sh \"$SRCROOT/bundle.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2C3CCBFB2B2FCDE498E97415 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8C734200C11AFFE5C74741B /* RookUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E9B796607D72A98BF78B29B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9576516E57C60F24F26AEA7B /* AnalysisView.swift in Sources */,
+				456BACA91E02213B7646DB50 /* BadgeEffects.swift in Sources */,
+				C96C653E708F05D12EC7C99E /* Board.swift in Sources */,
+				D4384C1A2EBC44F50A226256 /* Components.swift in Sources */,
+				B1A2741110427E7F24372498 /* Effects.swift in Sources */,
+				4AE4B1E076984151A6E620CE /* Game.swift in Sources */,
+				553F8FB924767F3638929E1B /* GameCore.swift in Sources */,
+				51A4906699659714C13FA017 /* Heat.swift in Sources */,
+				397D69FB9B168D125C2F3B3E /* Panels.swift in Sources */,
+				1DE99CBB7565D2C23856F594 /* PlayView.swift in Sources */,
+				26E59C80813CFDB38DD08AB0 /* Preferences.swift in Sources */,
+				C056FCDB51B143CE5C8F540B /* Rook.swift in Sources */,
+				A3AAECC619E04439600AF2F4 /* RookApp.swift in Sources */,
+				C3D0E50E7678DF5C7AA82F4C /* StatsView.swift in Sources */,
+				9F91A331CAC29D7B1CFE643C /* Stockfish.swift in Sources */,
+				A58D1309D7B3E2EC837C1BD6 /* Theme.swift in Sources */,
+				0D3F610ED47937935A6D5E8D /* TransferView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C47E39E6BDC41D6DC0824A2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				79B7D410DADFD6ABE470778C /* RookTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A0FADBE11254D3EC424F91DE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BECEADD2309FE9E37792DF18 /* Rook */;
+			targetProxy = 28B62EB748618658CD3481F3 /* PBXContainerItemProxy */;
+		};
+		CB6D45E3F74202306D12973F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BECEADD2309FE9E37792DF18 /* Rook */;
+			targetProxy = 9820E2B22093E9F4E08BFAE1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0A867F4E65BBC45437692936 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.RookTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rook.app/Rook";
+			};
+			name = Release;
+		};
+		1CBEE1668F6A0CDCC7C0F1A9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 4;
+				INFOPLIST_FILE = Rook/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Rook;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.rook;
+				PRODUCT_MODULE_NAME = Rook;
+				PRODUCT_NAME = Rook;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3063BF82538929D41207A38A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.RookTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rook.app/Rook";
+			};
+			name = Debug;
+		};
+		3BB46D708AF06A249F80C3EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.RookUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Rook;
+			};
+			name = Release;
+		};
+		4760CF0496E3D1CD5C5E1021 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = FZ2K2K5TEJ;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		54F075C711FEFB63BFC9EDEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.RookUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Rook;
+			};
+			name = Debug;
+		};
+		91441F353259EEBCD1B5DDD6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = FZ2K2K5TEJ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BD54EE846FEF53D388E8ED3B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 4;
+				INFOPLIST_FILE = Rook/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Rook;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.rook;
+				PRODUCT_MODULE_NAME = Rook;
+				PRODUCT_NAME = Rook;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A686D95BA99B938A4E66840 /* Build configuration list for PBXNativeTarget "Rook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1CBEE1668F6A0CDCC7C0F1A9 /* Debug */,
+				BD54EE846FEF53D388E8ED3B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2E01152453FD3DA0BCEE47A9 /* Build configuration list for PBXNativeTarget "RookTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3063BF82538929D41207A38A /* Debug */,
+				0A867F4E65BBC45437692936 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		611018AF4C4D8A9C57600515 /* Build configuration list for PBXNativeTarget "RookUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				54F075C711FEFB63BFC9EDEF /* Debug */,
+				3BB46D708AF06A249F80C3EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8D92C9375EB3AAE1CAF52C4A /* Build configuration list for PBXProject "Rook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91441F353259EEBCD1B5DDD6 /* Debug */,
+				4760CF0496E3D1CD5C5E1021 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8551ED3D5A86D0D7BBCB0C85 /* Project object */;
+}

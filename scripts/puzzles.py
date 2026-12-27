@@ -84,5 +84,5 @@ order = {uid:i for i,uid in enumerate(welcome)}
 deck.sort(key=lambda puzzle:order.get(puzzle[0],len(order)))
 assert len(deck)==30000
 assert len(set(x[0] for x in deck)) == len(deck)
-with open('public/puzzles.json','w') as out:
+with open('ios/Resources/puzzles.json','w') as out:
     out.write('[\n'+',\n'.join(json.dumps(row,separators=(',',':')) for row in deck)+'\n]\n')

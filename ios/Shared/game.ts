@@ -15,9 +15,9 @@ import {
   start,
   type Puzzle,
   type Round,
-} from '../../src/game'
-import { exportProgress, importProgress, maxFileBytes, type Session } from '../../src/progressFile'
-import { rewardFor } from '../../src/rewards'
+} from '../../core/game'
+import { exportProgress, importProgress, maxFileBytes, type Session } from '../../core/progressFile'
+import { rewardFor } from '../../core/rewards'
 import {
   missed as missedPuzzles,
   practicePuzzle,

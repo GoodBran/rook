@@ -1,28 +1,47 @@
-# Knightfall
+<img src="docs/icon.png" alt="Rook, a navy bird wearing a castle crown" width="96">
 
-Solve 30,000 chess puzzles on your phone. Try a different move and see how Stockfish responds, even in airplane mode.
+# Rook
 
-**[Play Knightfall](https://knightfall.goodbran.com/)** · [iPhone app](ios/README.md) · [Guide](docs/guide.md) · [Credits](CREDITS.md)
+Chess puzzles for iPhone that work anywhere, even in airplane mode.
 
-<p align="center">
-  <img src="docs/knightfall.png" width="560" alt="White selects the knight on g4 in light mode. In dark mode, Stockfish replies to Nxf6+ and shows mate in one.">
+Rook has 30,000 puzzles and Stockfish built in. There are no ads and no accounts, and your progress stays on your phone. See more at [rook.goodbran.com](https://rook.goodbran.com/).
+
+<p>
+<img src="docs/play.png" alt="A puzzle with the white knight selected" width="24%">
+<img src="docs/streak.png" alt="The top of the board on fire during a streak" width="24%">
+<img src="docs/analysis.png" alt="Stockfish analyzing a move" width="24%">
+<img src="docs/stats.png" alt="The puzzle rating and strengths by tactic" width="24%">
 </p>
 
-## Rook for iPhone
+- **Solve in a row** and the board catches fire. It burns higher the longer your streak lasts.
+- **Try any move.** Stockfish answers it, grades it and shows what was better.
+- **See your rating,** which tactics you're good at and which need practice.
 
-Run `npm ci` in the repository root, open [Knightfall.xcodeproj](ios/Knightfall.xcodeproj) in Xcode, select an iPhone or simulator and press Run. Rook runs on iOS 17 or later with all puzzles and Stockfish available offline. To move your game, use **Settings → Transfer Progress** in Rook and **More → Settings → Transfer progress** in the browser.
+Rook isn't on the App Store yet. It's in internal testing.
 
-## Play offline in a browser
+## Run it
 
-Add Knightfall to your Home Screen and open it while connected. Once **More** shows **Offline ready**, the puzzles and engine are saved on your device. Your progress stays there too.
-
-## Run locally
-
-Use Node.js 22.12 or later.
+You need Xcode 26, Node.js 22.12 or later, and an iPhone or simulator with iOS 17 or later.
 
 ```sh
 npm ci
-npm run dev
+open ios/Rook.xcodeproj
 ```
 
-Run `npm test` to verify the puzzle set and `npm run build` to build the offline app.
+Select a simulator and press Run. For a real iPhone, first set your own team and bundle identifier under **Signing & Capabilities**.
+
+## Test it
+
+`npm test` checks the types, replays all 30,000 solutions and tests the scoring and saved progress. **⌘U** in Xcode runs the app's own tests.
+
+## What's where
+
+| Folder | Contents |
+|--------|----------|
+| `ios/` | The SwiftUI app. [How it works](ios/README.md) |
+| `core/` | Chess rules, puzzle selection, scoring and move grades, in TypeScript |
+| `tests/` | Tests for `core/` and the stats |
+| `scripts/` | Puzzle and sound generators |
+| `site/` | The landing page |
+
+Puzzles come from Lichess and the engine is Stockfish. See the [credits](CREDITS.md) for authors and licenses.

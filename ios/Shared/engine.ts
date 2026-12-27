@@ -1,9 +1,9 @@
 // Only the local analysis worker needs WebAssembly. Gameplay and storage never
 // depend on WebKit or on an evaluation finishing.
 import { Chess } from 'chess.js'
-import { Engine } from '../../src/stockfish'
-import { position } from '../../src/game'
-import { grade, explain, formatScore, variation } from '../../src/grading'
+import { Engine } from '../../core/stockfish'
+import { position } from '../../core/game'
+import { grade, explain, formatScore, variation } from '../../core/grading'
 
 let engine: Engine
 let current: AbortController | undefined

@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Chess } from 'chess.js'
-import { parseInfo, formatScore, grade, terminal, updateSearch, explain, type Score } from '../src/grading'
+import { parseInfo, formatScore, grade, terminal, updateSearch, explain, type Score } from '../core/grading'
 
 test('UCI scores from Black turn are inverted for a white evaluation bar', () => {
   const score = parseInfo('info depth 14 score cp 351 nodes 1728 pv g8f6 e2e4', false)!

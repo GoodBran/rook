@@ -15,9 +15,9 @@ import {
   position,
   start,
   type Puzzle,
-} from '../src/game'
+} from '../core/game'
 
-const deck: Puzzle[] = JSON.parse(readFileSync('public/puzzles.json', 'utf8'))
+const deck: Puzzle[] = JSON.parse(readFileSync('ios/Resources/puzzles.json', 'utf8'))
 test('30,000 unique, balanced positions. Replay every setup and complete solution legally', () => {
   assert.equal(new Set(deck.map((p) => p[0])).size, 30000)
   const counts = [0, 0, 0, 0, 0]

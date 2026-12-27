@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import type { Puzzle, Result } from '../src/game'
-import { start } from '../src/game'
+import type { Puzzle, Result } from '../core/game'
+import { start } from '../core/game'
 import { practicePuzzle, record, repair, stats, type LogItem, type Logged } from '../ios/Shared/stats'
 
 const deck: Puzzle[] = Array.from({ length: 300 }, (_, i) => [

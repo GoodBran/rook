@@ -10,3 +10,11 @@ ios/build/
 ios/DerivedData*/
 xcuserdata/
 *.xcuserstate
+
+# Signing files and builds never belong in this public repository.
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.xcarchive
+*.ipa

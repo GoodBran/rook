@@ -1,14 +1,12 @@
-# Rook for iPhone
+# How Rook works
 
-A portrait SwiftUI chess puzzle game for iOS 17 and later. The install includes 30,000 puzzles, the chess pieces, sound effects and Stockfish 19 Lite. You can start in airplane mode.
+Notes for working on the app. See the [README](../README.md) for what it is and how to run it.
 
-## Run in Xcode
+## Building
 
-1. From the repository root, run `npm ci` with Node.js 22.12 or newer. This installs the pinned chess rules, build tools and engine.
-2. Open [Knightfall.xcodeproj](Knightfall.xcodeproj) and select the **Knightfall** scheme. The scheme builds **Rook.app**. The original bundle identifier keeps saved progress available when updating an existing installation.
-3. Select an iPhone simulator and press **⌘R**. For a physical iPhone, select the device and check **Signing & Capabilities** first. Automatic signing uses the Kun Lu team (`FZ2K2K5TEJ`) and the bundle identifier `com.goodbran.knightfall`.
+The **Rook** scheme builds the app, and **⌘U** runs the unit and interface tests, which use separate save data and preferences. Xcode runs [bundle.sh](bundle.sh) during each build. It bundles the TypeScript below and Stockfish into the app, so `npm ci` has to come first.
 
-Xcode runs [bundle.sh](bundle.sh) during the build. The web app and development server can stay closed. Use **⌘U** for the unit and interface tests. The UI tests use separate save data and preferences.
+The app was first called Knightfall. Progress files keep the `knightfall.progress.1` label so older ones still load.
 
 ## Play and review
 
@@ -30,22 +28,23 @@ Xcode runs [bundle.sh](bundle.sh) during the build. The web app and development 
 
 ## Keep your progress
 
-Progress saves on this iPhone after each move. To transfer a game, open **Settings → Transfer Progress** in Rook or **More → Settings → Transfer progress** on the web. Choose **Save progress file** on the source device and save it in Files. On the destination choose **Load progress file**, check the preview and select **Replace progress**. This transfers the active round, practice session, results and statistics. Rook doesn't show bookmarks from the web game, but keeps them in the file. Rook resumes the current puzzle even if the file used a difficulty or tactic filter. Subsequent puzzles come from the full collection. Control preferences stay on each device.
+Progress saves on this iPhone after each move. To transfer a game, open **Settings → Transfer Progress**, choose **Save progress file** and save it in Files. On the other iPhone choose **Load progress file**, check the preview and select **Replace progress**. This transfers the active round, practice session, results and statistics. Files saved by the old web version, Knightfall, still load. Rook keeps their bookmarks in the file but doesn't show them. Rook resumes the current puzzle even if the file used a difficulty or tactic filter. Subsequent puzzles come from the full collection. Control preferences stay on each device.
 
 ## Project layout
 
-- [Knightfall](Knightfall) contains the SwiftUI board, analysis controls, settings, progress storage, haptics and audio. Rebuild the rising cues for correct moves, rare grades, collected badges and streak fire in [Sounds](Knightfall/Sounds) with `python3 scripts/audio.py steps`.
-- [Theme.swift](Knightfall/Theme.swift) holds the icon's colors and the buttons. [Heat.swift](Knightfall/Heat.swift) draws the board's frame and sets it on fire. [Rook.swift](Knightfall/Rook.swift) draws the bird, and [BadgeEffects.swift](Knightfall/BadgeEffects.swift) has the badge stamp, callout, flight and tray.
-- [Shared/game.ts](Shared/game.ts) runs in JavaScriptCore. It uses the web game's chess.js rules, puzzle selection, scoring and progress validation. The board accepts the puzzle line and any legal checkmate.
-- [Shared/stats.ts](Shared/stats.ts) works out the rating, the tactic families and the practice puzzles. [StatsView.swift](Knightfall/StatsView.swift) shows them.
-- [Shared/engine.ts](Shared/engine.ts) runs the bundled WebAssembly worker in an offscreen WebKit document. The app uses local files for all play and analysis. The worker shares the web game's search limits and move grades. See [credits](../CREDITS.md) and **Settings → How to play & credits** for license texts and source links.
+- [Rook](Rook) contains the SwiftUI board, analysis controls, settings, progress storage, haptics and audio. Rebuild the rising cues for correct moves, rare grades, collected badges and streak fire in [Sounds](Rook/Sounds) with `python3 scripts/audio.py steps`.
+- [Theme.swift](Rook/Theme.swift) holds the icon's colors and the buttons. [Heat.swift](Rook/Heat.swift) draws the board's frame and sets it on fire. [Rook.swift](Rook/Rook.swift) draws the bird, and [BadgeEffects.swift](Rook/BadgeEffects.swift) has the badge stamp, callout, flight and tray.
+- [Shared/game.ts](Shared/game.ts) runs in JavaScriptCore. It connects the app to [core](../core), which has the chess rules, puzzle selection, scoring, move grades and progress validation. The board accepts the puzzle line and any legal checkmate.
+- [Shared/stats.ts](Shared/stats.ts) works out the rating, the tactic families and the practice puzzles. [StatsView.swift](Rook/StatsView.swift) shows them.
+- [Shared/engine.ts](Shared/engine.ts) runs the bundled WebAssembly worker in an offscreen WebKit document. The app uses local files for all play and analysis. See [credits](../CREDITS.md) and **Settings → How to play & credits** for license texts and source links.
+- [Resources](Resources) has the 30,000 puzzles and the main sounds. [puzzles.py](../scripts/puzzles.py) picks the puzzles from the [Lichess CSV](https://database.lichess.org/#puzzles): `zstdcat lichess_db_puzzle.csv.zst | python3 scripts/puzzles.py`. [audio.py](../scripts/audio.py) renders the sounds with NumPy and ffmpeg.
 - [project.yml](project.yml) is the XcodeGen source. After adding Swift files or changing target settings, run `cd ios && xcodegen generate` from the repository root. Commit the generated project with the spec.
-- The Rook icon is a rook, the bird, wearing a castle crown. Its light and dark versions and the launch screen mark come from [Artwork](Artwork). Gameplay, analysis and thumbnails share the web game's [classic chess pieces](../public/pieces) by Cburnett ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)). Run `sh ios/artwork.sh` with `rsvg-convert` installed to regenerate the asset catalog images. Controls, badges and move grades use SF Symbols.
+- The Rook icon is a rook, the bird, wearing a castle crown. Its light and dark versions and the launch screen mark come from [Artwork](Artwork). The [classic chess pieces](Artwork/Board) are by Cburnett ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)). Run `sh ios/artwork.sh` with `rsvg-convert` installed to regenerate the asset catalog images. Controls, badges and move grades use SF Symbols.
 
 To run the simulator checks from the repository root, substitute an available iPhone simulator if needed.
 
 ```sh
-xcodebuild -project ios/Knightfall.xcodeproj -scheme Knightfall \
+xcodebuild -project ios/Rook.xcodeproj -scheme Rook \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -derivedDataPath ios/DerivedData -parallel-testing-enabled NO test
 ```

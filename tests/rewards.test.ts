@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { fireTier, rewardFor } from '../src/rewards'
+import { fireTier, rewardFor } from '../core/rewards'
 
 test('The flame and completion ring share each streak color until the next tier', () => {
   for (const [start, end, tier] of [
@@ -33,7 +33,7 @@ test('Milestones recur every 25 solves and finish before auto-advance', () => {
 
 test('Each milestone has its own offline fanfare', () => {
   const tracks = [3, 5, 10, 25, 50, 100].map((n) =>
-    readFileSync('public/audio/' + rewardFor(n).sound + '.wav'),
+    readFileSync('ios/Resources/audio/' + rewardFor(n).sound + '.wav'),
   )
   for (const [i, track] of tracks.entries()) {
     assert.equal(track.toString('ascii', 8, 12), 'WAVE')

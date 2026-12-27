@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { newRound, start, type Puzzle } from '../src/game'
-import { exportProgress, importProgress, type Session } from '../src/progressFile'
+import { newRound, start, type Puzzle } from '../core/game'
+import { exportProgress, importProgress, type Session } from '../core/progressFile'
 
-const puzzles: Puzzle[] = JSON.parse(readFileSync('public/puzzles.json', 'utf8')).slice(0, 2)
+const puzzles: Puzzle[] = JSON.parse(readFileSync('ios/Resources/puzzles.json', 'utf8')).slice(0, 2)
 const deck = new Map(puzzles.map((p) => [p[0], p]))
 const state = start(puzzles)
 const id = state.round.id
