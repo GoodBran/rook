@@ -104,12 +104,6 @@ export function finish(state: Progress, result: Result): Progress {
     recent: [{ id: round.id, number: round.number, result }, ...state.recent].slice(0, 100),
   }
 }
-export function bookmark(state: Progress, { id, number }: Entry) {
-  const saved = state.saved.some((s) => s.id === id)
-    ? state.saved.filter((s) => s.id !== id)
-    : [{ id, number }, ...state.saved]
-  return { ...state, saved }
-}
 export const colorName = (c: Color) => (c === 'w' ? 'White' : 'Black')
 export const pieces = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' }
 export const origin = (uci: string) => uci.slice(0, 2) as Square
@@ -133,7 +127,4 @@ export function correct(move: Move, expected: string) {
 }
 export function notation(m: Move) {
   return m.before.split(' ')[5] + (m.color === 'w' ? '. ' : '... ') + m.san
-}
-export function tagName(tag: string) {
-  return tag.replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase()
 }

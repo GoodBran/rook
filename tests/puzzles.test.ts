@@ -3,7 +3,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Chess } from 'chess.js'
 import {
-  bookmark,
   correct,
   finish,
   levelOf,
@@ -57,7 +56,5 @@ test('solving and reviews count only once, skipping rotates in filter', () => {
   assert.notEqual(c.round.id, b.round.id)
   assert.equal(c.streak, 0)
   assert.equal(c.attempts, 2)
-  const d = bookmark(c, c.round)
-  assert.equal(bookmark(d, c.round).saved.length, 0)
-  assert.equal(finish({ ...d, round: newRound(c.round.id, 1, true) }, 'solved').attempts, 2)
+  assert.equal(finish({ ...c, round: newRound(c.round.id, 1, true) }, 'solved').attempts, 2)
 })
