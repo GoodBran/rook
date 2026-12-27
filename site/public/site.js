@@ -1,24 +1,33 @@
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 const $ = (selector) => document.querySelector(selector)
 
-/* Film. The host sends files whole, and Safari only streams video in pieces. So load it first, then play. */
+/* The host sends files whole, and Safari only streams video in pieces. So load each clip first, then play. */
+const files = new Map()
+const load = (path) => {
+  if (!files.has(path)) {
+    files.set(
+      path,
+      fetch(path)
+        .then((r) => {
+          if (!r.ok) throw new Error(r.status)
+          return r.blob()
+        })
+        .then((file) => URL.createObjectURL(file))
+        .catch(() => {
+          files.delete(path)
+          return path
+        }),
+    )
+  }
+  return files.get(path)
+}
+
+/* Film. */
 const player = $('#player')
 const play = $('#play')
 if (player && play) {
-  let film
-  const load = () =>
-    (film ??= fetch(player.dataset.src)
-      .then((r) => {
-        if (!r.ok) throw new Error(r.status)
-        return r.blob()
-      })
-      .then((file) => URL.createObjectURL(file))
-      .catch(() => {
-        film = undefined
-        return player.dataset.src
-      }))
   play.setAttribute('role', 'button')
-  play.addEventListener('pointerenter', load, { once: true })
+  play.addEventListener('pointerenter', () => load(player.dataset.src), { once: true })
   play.addEventListener('keydown', (e) => {
     if (e.key === ' ') {
       e.preventDefault()
@@ -32,7 +41,7 @@ if (player && play) {
     play.querySelector('span').textContent = 'Loading…'
     // Loading during the click lets Safari play with sound once the file arrives.
     player.load()
-    player.src = await load()
+    player.src = await load(player.dataset.src)
     player.controls = true
     play.hidden = true
     player.focus()
@@ -193,10 +202,16 @@ if (fire) {
   const buttons = document.querySelectorAll('.states button')
   const pause = $('#pause')
   let paused = still.matches, near = false
+  const lit = (clip) => !clip.hidden && near && !paused
   const update = () => {
     for (const clip of clips) {
-      if (!clip.hidden && near && !paused) clip.play().catch(() => {})
-      else clip.pause()
+      if (!lit(clip)) clip.pause()
+      else if (clip.src) clip.play().catch(() => {})
+      else
+        load(clip.dataset.src).then((src) => {
+          clip.src ||= src
+          if (lit(clip)) clip.play().catch(() => {})
+        })
     }
     pause.textContent = paused ? 'Play the fire' : 'Pause the fire'
   }
