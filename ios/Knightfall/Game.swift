@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Panel: String, Identifiable {
-    case history, settings, streaks, grades
+    case stats, settings, streaks, grades
     var id: String { rawValue }
 }
 
@@ -85,6 +85,7 @@ final class Game {
     private var lateGrade = false
     private var playback: Task<Void, Never>?
     private var evaluation: Task<Void, Never>?
+    private var thinkingSince: ContinuousClock.Instant?
     var panel: Panel?
     var flipped = false
     var message: String?
@@ -177,6 +178,26 @@ final class Game {
         catch { message = "Couldn’t save progress. Check the available storage on this iPhone." }
     }
 
+    // Count only the time with the puzzle on screen.
+    private func countTime() {
+        let now = ContinuousClock.now
+        if let thinkingSince {
+            let time = (now - thinkingSince).components
+            _ = try? core.call("spend", [Double(time.seconds) * 1000 + Double(time.attoseconds) / 1e15])
+        }
+        thinkingSince = now
+    }
+
+    func setActive(_ active: Bool) {
+        if active {
+            thinkingSince = .now
+        } else if thinkingSince != nil {
+            countTime()
+            thinkingSince = nil
+            run { try commit() }
+        }
+    }
+
     func restore(_ data: Data) throws {
         let text = String(decoding: data, as: UTF8.self)
         let _: ProgressPreview = try core.read("preview", [text])
@@ -189,6 +210,7 @@ final class Game {
     func next() {
         run {
             feedback.select(prefs)
+            countTime()
             try core.call("advance")
             try commit()
             startRound()
@@ -197,7 +219,17 @@ final class Game {
 
     func review(id: String, number: Int) {
         run {
+            countTime()
             try core.call("review", [id, number])
+            try commit()
+            startRound()
+        }
+    }
+
+    func practice(_ tactic: String) {
+        run {
+            countTime()
+            try core.call("practice", [tactic])
             try commit()
             startRound()
         }
@@ -227,6 +259,7 @@ final class Game {
         tray = []
         replyBadgeDeadline = nil
         boardID += 1
+        thinkingSince = .now
         phase = .ready
         run {
             if round.played.isEmpty && !round.missed && round.hint == 0 && !UIAccessibility.isReduceMotionEnabled {
@@ -334,6 +367,7 @@ final class Game {
         run {
             let attempted = round.played + [uci]
             let previous = state
+            countTime()
             let correct = try core.call("attempt", [uci]).toBool()
             try commit()
             let reward = round.done == nil ? nil : state.reward.sound
@@ -399,6 +433,7 @@ final class Game {
             feedback.play("hint", prefs)
             feedback.select(prefs)
             let at = round.played.count
+            countTime()
             try core.call("hint")
             try commit()
             if round.done == "revealed" {

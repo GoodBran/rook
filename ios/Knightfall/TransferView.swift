@@ -55,7 +55,7 @@ struct TransferView: View {
                             Label("Load progress file", systemImage: "square.and.arrow.down")
                         }
                     } footer: {
-                        Text("Save your puzzle, history and statistics to Files. You can load this file on another iPhone or in the web game under More → Settings → Transfer progress.")
+                        Text("Save your puzzle, results and statistics to Files. You can load this file on another iPhone or in the web game under More → Settings → Transfer progress.")
                     }
                 }
                 if let error { Text(error).foregroundStyle(.red) }

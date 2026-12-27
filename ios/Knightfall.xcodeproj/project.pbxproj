@@ -12,6 +12,7 @@
 		0AF1283ABC71137E01869A53 /* puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = B4EC0421FE2472BF88E4317C /* puzzles.json */; };
 		0C2378E39E5400A3CAFF61FA /* collect1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 24DAB45961C799CA438180A3 /* collect1.wav */; };
 		1F5CD29AC5916767DE06944A /* TransferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52455C23C603A6BC010447E8 /* TransferView.swift */; };
+		169E401CF0014937DE47715A /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D822B91CA780BE750691B65 /* StatsView.swift */; };
 		2C6AC800FF5DEB8CACE4495E /* Stockfish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FEAFD0BD88F63FC23F99021 /* Stockfish.swift */; };
 		33B5437479B82AB580613FEB /* KnightfallTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DCF811125608134D81D6B9A /* KnightfallTests.swift */; };
 		3AEF64D14280B07BE174BB9A /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235FAD090DAA1C492F65FE0B /* Game.swift */; };
@@ -73,6 +74,7 @@
 		3E20F380B0B50C03F6B1C09C /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
 		420B3E768C32668E3A1E006B /* GameCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCore.swift; sourceTree = "<group>"; };
 		4347F3B0CB93DD0D9D29914B /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = audio; path = ../public/audio; sourceTree = SOURCE_ROOT; };
+		9D822B91CA780BE750691B65 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		4FEAFD0BD88F63FC23F99021 /* Stockfish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stockfish.swift; sourceTree = "<group>"; };
 		513D9D1D37784E8C4D6D9ADE /* Panels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panels.swift; sourceTree = "<group>"; };
 		52455C23C603A6BC010447E8 /* TransferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferView.swift; sourceTree = "<group>"; };
@@ -130,6 +132,7 @@
 				E17A0AF681988C4F62C80571 /* Preferences.swift */,
 				E315E55F1F81BBA35AB8D2DC /* PrivacyInfo.xcprivacy */,
 				E94E945AC28C102AE1AB34BB /* Rook.swift */,
+				9D822B91CA780BE750691B65 /* StatsView.swift */,
 				4FEAFD0BD88F63FC23F99021 /* Stockfish.swift */,
 				FE2C916E603E10111B2003F3 /* Theme.swift */,
 				52455C23C603A6BC010447E8 /* TransferView.swift */,
@@ -372,6 +375,7 @@
 				4671151A63C474CC02AA82D4 /* PlayView.swift in Sources */,
 				FA0EE5F82A4CCF80BD366754 /* Preferences.swift in Sources */,
 				5C78ACCDC2F13E87F1F6ED18 /* Rook.swift in Sources */,
+				169E401CF0014937DE47715A /* StatsView.swift in Sources */,
 				2C6AC800FF5DEB8CACE4495E /* Stockfish.swift in Sources */,
 				978BBB981AFC0DEF2AB0D9F0 /* Theme.swift in Sources */,
 				1F5CD29AC5916767DE06944A /* TransferView.swift in Sources */,
