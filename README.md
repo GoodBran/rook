@@ -7,10 +7,10 @@ Chess puzzles for iPhone that work anywhere, even in airplane mode.
 Rook has 30,000 puzzles and Stockfish built in. There are no ads and no accounts, and your progress stays on your phone. See more at [rook.goodbran.com](https://rook.goodbran.com/).
 
 <p>
-<img src="docs/play.png" alt="A puzzle with the white knight selected" width="24%">
-<img src="docs/streak.png" alt="The top of the board on fire during a streak" width="24%">
-<img src="docs/analysis.png" alt="Stockfish analyzing a move" width="24%">
-<img src="docs/stats.png" alt="The puzzle rating and strengths by tactic" width="24%">
+<img src="docs/play.webp" alt="A puzzle on a streak of seven, with flames along the top of the board" width="24%">
+<img src="docs/streak.webp" alt="The streak badges, four of them earned" width="24%">
+<img src="docs/analysis.webp" alt="Stockfish pointing out the best move" width="24%">
+<img src="docs/stats.webp" alt="The puzzle rating and strengths by tactic" width="24%">
 </p>
 
 - **Solve in a row** and the board catches fire. It burns higher the longer your streak lasts.
