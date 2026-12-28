@@ -282,7 +282,8 @@ struct Board: View {
                           held: held,
                           raised: selected == piece.square,
                           shown: shown || reduceMotion,
-                          entrance: center.y / layout.tile * 0.011,
+                          // The window has no size for a moment at launch. Dividing by it would hide the pieces for good.
+                          entrance: layout.tile > 0 ? center.y / layout.tile * 0.011 : 0,
                           act: game.acts[piece.id] ?? Act(),
                           reduceMotion: reduceMotion)
                     .animation(releasing, value: held)
