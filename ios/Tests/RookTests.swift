@@ -1,5 +1,5 @@
 import XCTest
-import UIKit
+import SwiftUI
 @testable import Rook
 
 @MainActor
@@ -449,6 +449,87 @@ final class RookTests: XCTestCase {
         for name in ["step1", "step2", "step3", "collect1", "collect2", "collect3", "heat1", "heat2", "heat3",
                      "brilliant", "great", "douse"] {
             XCTAssertNotNil(Bundle.main.url(forResource: name, withExtension: "wav"))
+        }
+    }
+
+    // The app has its own keyframes for iOS 16. They must move exactly like the system's.
+    func testKeyframesMatchTheSystem() throws {
+        guard #available(iOS 17, *) else { throw XCTSkip("Nothing to compare with") }
+        struct Pose { var a = 0.0, b = 0.0, c = 0.0, d = 0.0, e = 0.0 }
+        let ours = Rook.KeyframeTimeline(initialValue: Pose(), tracks: [
+            Rook.KeyframeTrack(\.a) {
+                Rook.LinearKeyframe(0.4, duration: 0.2)
+                Rook.CubicKeyframe(2, duration: 0.3)
+                Rook.CubicKeyframe(0.6, duration: 0.05)
+                Rook.SpringKeyframe(1, duration: 0.13, spring: .init(duration: 0.24, bounce: 0.6))
+                Rook.CubicKeyframe(1.2, duration: 0.07)
+                Rook.SpringKeyframe(1, duration: 0.3, spring: .init(duration: 0.22, bounce: 0.5))
+            },
+            Rook.KeyframeTrack(\.b) {
+                Rook.CubicKeyframe(-9, duration: 0.07)
+                Rook.CubicKeyframe(8, duration: 0.09)
+                Rook.CubicKeyframe(-5, duration: 0.08)
+                Rook.CubicKeyframe(0, duration: 0.08)
+            },
+            Rook.KeyframeTrack(\.c) {
+                Rook.MoveKeyframe(0.7)
+                Rook.CubicKeyframe(1.26, duration: 0.13)
+                Rook.SpringKeyframe(1, duration: 0.4, spring: .init(duration: 0.32, bounce: 0.4))
+            },
+            Rook.KeyframeTrack(\.d) {
+                Rook.CubicKeyframe(1, duration: 0.2)
+                Rook.LinearKeyframe(3, duration: 0.4)
+                Rook.SpringKeyframe(2, duration: 0.3, spring: .init(duration: 0.3, bounce: 0))
+            },
+            Rook.KeyframeTrack(\.e) {
+                Rook.LinearKeyframe(0.3, duration: 0.001)
+                Rook.SpringKeyframe(0, duration: 0.3, spring: .init(duration: 0.26, bounce: 0.4))
+                Rook.LinearKeyframe(-0.08, duration: 0.36)
+                Rook.CubicKeyframe(-0.4, duration: 0.2)
+            }
+        ])
+        let system = SwiftUI.KeyframeTimeline(initialValue: Pose()) {
+            SwiftUI.KeyframeTrack(\.a) {
+                SwiftUI.LinearKeyframe(0.4, duration: 0.2)
+                SwiftUI.CubicKeyframe(2, duration: 0.3)
+                SwiftUI.CubicKeyframe(0.6, duration: 0.05)
+                SwiftUI.SpringKeyframe(1, duration: 0.13, spring: .init(duration: 0.24, bounce: 0.6))
+                SwiftUI.CubicKeyframe(1.2, duration: 0.07)
+                SwiftUI.SpringKeyframe(1, duration: 0.3, spring: .init(duration: 0.22, bounce: 0.5))
+            }
+            SwiftUI.KeyframeTrack(\.b) {
+                SwiftUI.CubicKeyframe(-9, duration: 0.07)
+                SwiftUI.CubicKeyframe(8, duration: 0.09)
+                SwiftUI.CubicKeyframe(-5, duration: 0.08)
+                SwiftUI.CubicKeyframe(0, duration: 0.08)
+            }
+            SwiftUI.KeyframeTrack(\.c) {
+                SwiftUI.MoveKeyframe(0.7)
+                SwiftUI.CubicKeyframe(1.26, duration: 0.13)
+                SwiftUI.SpringKeyframe(1, duration: 0.4, spring: .init(duration: 0.32, bounce: 0.4))
+            }
+            SwiftUI.KeyframeTrack(\.d) {
+                SwiftUI.CubicKeyframe(1, duration: 0.2)
+                SwiftUI.LinearKeyframe(3, duration: 0.4)
+                SwiftUI.SpringKeyframe(2, duration: 0.3, spring: .init(duration: 0.3, bounce: 0))
+            }
+            SwiftUI.KeyframeTrack(\.e) {
+                SwiftUI.LinearKeyframe(0.3, duration: 0.001)
+                SwiftUI.SpringKeyframe(0, duration: 0.3, spring: .init(duration: 0.26, bounce: 0.4))
+                SwiftUI.LinearKeyframe(-0.08, duration: 0.36)
+                SwiftUI.CubicKeyframe(-0.4, duration: 0.2)
+            }
+        }
+        XCTAssertEqual(ours.duration, system.duration, accuracy: 1e-9)
+        for time in stride(from: 0, through: ours.duration + 0.1, by: 0.004) {
+            let mine = ours.value(time: time), theirs = system.value(time: time)
+            for path in [\Pose.a, \.b, \.c, \.d, \.e] {
+                XCTAssertEqual(mine[keyPath: path], theirs[keyPath: path], accuracy: 1e-4, "\(path) at \(time)")
+            }
+        }
+        let glide = SwiftUI.UnitCurve.bezier(startControlPoint: UnitPoint(x: 0.3, y: 0.24), endControlPoint: UnitPoint(x: 0.5, y: 1))
+        for part in stride(from: 0.0, through: 1, by: 0.05) {
+            XCTAssertEqual(BoardMove.glide.value(at: part), glide.value(at: part), accuracy: 1e-3)
         }
     }
 

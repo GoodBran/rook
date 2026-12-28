@@ -28,7 +28,7 @@ private struct BirdShape: Shape {
         path.addLine(to: points(26, 262))
         path.addCurve(to: points(66, 126), control1: points(28, 204), control2: points(66, 176))
         path.closeSubpath()
-        let rounded = path.union(path.strokedPath(StrokeStyle(lineWidth: 8, lineJoin: .round)))
+        let rounded = Path(path.cgPath.union(path.strokedPath(StrokeStyle(lineWidth: 8, lineJoin: .round)).cgPath))
         return rounded.applying(CGAffineTransform(translationX: rect.minX, y: rect.minY)
             .scaledBy(x: rect.width / 256, y: rect.height / 256))
     }

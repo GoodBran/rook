@@ -11,11 +11,8 @@ struct RookApp: App {
                 if let game {
                     GameScreen(game: game)
                 } else if loadError {
-                    ContentUnavailableView {
-                        Label("Couldn’t open Rook", systemImage: "exclamationmark.triangle")
-                    } description: {
-                        Text("Check your available storage and try again.")
-                    } actions: {
+                    EmptyPage(title: "Couldn’t open Rook", icon: "exclamationmark.triangle",
+                              text: "Check your available storage and try again.") {
                         Button("Retry") { load() }
                     }
                 } else {
@@ -65,7 +62,7 @@ struct RookApp: App {
 }
 
 struct GameScreen: View {
-    @Bindable var game: Game
+    @ObservedObject var game: Game
     @Environment(\.scenePhase) private var scene
 
     private var canAdvance: Bool {

@@ -21,7 +21,7 @@ Rook isn't on the App Store yet. It's in internal testing.
 
 ## Run it
 
-You need Xcode 26, Node.js 22.12 or later, and an iPhone or simulator with iOS 17 or later.
+You need Xcode 26, Node.js 22.12 or later, and an iPhone or simulator with iOS 16.4 or later.
 
 ```sh
 npm ci

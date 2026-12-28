@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct AnalysisHeader: View {
-    let game: Game
+    @ObservedObject var game: Game
     let line: Variation
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -64,10 +64,10 @@ struct AnalysisHeader: View {
                         chip(move.notation, index: i + 1)
                     }
                 }
+                // Moves run to the edges of the screen, and the first one lines up with the text below.
+                .padding(.horizontal, 6)
             }
             .scrollIndicators(.hidden)
-            // Moves run to the edges of the screen, and the first one lines up with the text below.
-            .contentMargins(.horizontal, 6, for: .scrollContent)
             .frame(height: 43)
             // A list that touches the navigation bar tints its buttons.
             .padding(.top, 1)
@@ -102,7 +102,7 @@ struct AnalysisHeader: View {
 }
 
 struct AnalysisFooter: View {
-    let game: Game
+    @ObservedObject var game: Game
     let line: Variation
 
     var body: some View {

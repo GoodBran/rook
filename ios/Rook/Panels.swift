@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct GamePanel: View {
-    let game: Game
+    @ObservedObject var game: Game
     let panel: Panel
 
     var body: some View {
@@ -30,7 +30,7 @@ struct GamePanel: View {
 }
 
 private struct SettingsView: View {
-    @Bindable var game: Game
+    @ObservedObject var game: Game
 
     var body: some View {
         Form {
@@ -61,7 +61,7 @@ private struct SettingsView: View {
 }
 
 private struct Badges: View {
-    let game: Game
+    @ObservedObject var game: Game
     @State var showGrades: Bool
     @State private var selectedBadge: StreakBadge?
     @State var grade: String

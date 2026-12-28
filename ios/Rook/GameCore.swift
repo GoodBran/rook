@@ -79,8 +79,7 @@ struct Position: Decodable {
 // another variation must never send several unrelated pieces across the board.
 struct BoardMove {
     // Leave at once and arrive with some weight. A slow start reads as lag.
-    static let glide = UnitCurve.bezier(startControlPoint: UnitPoint(x: 0.3, y: 0.24),
-                                        endControlPoint: UnitPoint(x: 0.5, y: 1))
+    static let glide = UnitCurve(start: UnitPoint(x: 0.3, y: 0.24), end: UnitPoint(x: 0.5, y: 1))
     let movingID: String
     let from: String
     let dropped: Bool

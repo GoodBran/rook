@@ -55,7 +55,7 @@ struct BoardLayout {
 }
 
 struct Board: View {
-    let game: Game
+    @ObservedObject var game: Game
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selected: String?
@@ -266,7 +266,7 @@ struct Board: View {
     private func piecesLayer(_ layout: BoardLayout, dragging: String?) -> some View {
         let travel = game.travel
         let flight = travel.map {
-            $0.dropped ? Animation.easeOut(duration: $0.duration) : .timingCurve(BoardMove.glide, duration: $0.duration)
+            $0.dropped ? Animation.easeOut(duration: $0.duration) : BoardMove.glide.animation(duration: $0.duration)
         }
         let releasing = !reduceMotion && dragging == nil ? Animation.easeOut(duration: 0.1) : nil
         return ZStack(alignment: .topLeading) {

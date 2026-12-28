@@ -2,7 +2,7 @@ import SwiftUI
 import Charts
 
 struct StatsView: View {
-    let game: Game
+    @ObservedObject var game: Game
     @State private var stats: Stats?
 
     var body: some View {
@@ -25,8 +25,8 @@ struct StatsView: View {
                 .padding(.horizontal, 18)
                 .padding(.bottom, 12)
             } else if stats != nil {
-                ContentUnavailableView("No results yet", systemImage: "chart.bar.xaxis",
-                                       description: Text("Finish a puzzle to start your rating."))
+                EmptyPage(title: "No results yet", icon: "chart.bar.xaxis",
+                          text: "Finish a puzzle to start your rating.") {}
                     .padding(.top, 120)
             }
         }
@@ -174,7 +174,7 @@ private struct DifferenceBar: View {
 }
 
 private struct MissedView: View {
-    let game: Game
+    @ObservedObject var game: Game
     @State private var entries: [Entry] = []
 
     var body: some View {
@@ -217,7 +217,7 @@ private struct MiniBoard: View {
         let from, to: Int
     }
 
-    let game: Game
+    @ObservedObject var game: Game
     let id: String
     @Environment(\.colorScheme) private var scheme
     @State private var diagram: Diagram?

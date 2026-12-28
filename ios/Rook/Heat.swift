@@ -368,7 +368,7 @@ struct StreakFlame: View {
                 icon.foregroundStyle(lit ? AnyShapeStyle(heat.flame) : AnyShapeStyle(Theme.quiet))
             } else {
                 icon.foregroundStyle(lit ? AnyShapeStyle(heat.flame) : AnyShapeStyle(Theme.quiet))
-                    .symbolEffect(.bounce, options: .nonRepeating.speed(1.25), value: wins)
+                    .bounce(wins)
                 if deaths > 0 && !lit {
                     Expiring(after: DyingFlame.length) { DyingFlame(heat: lost) }.id(deaths)
                 }

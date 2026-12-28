@@ -8,8 +8,8 @@ if [ ! -x "$esbuild" ]; then
   echo 'error: Run npm ci in the Rook repository before building the iPhone app.'
   exit 1
 fi
-"$esbuild" ios/Shared/game.ts --bundle --target=safari17 --global-name=GameCore --outfile="$out/game.js"
-"$esbuild" ios/Shared/engine.ts --bundle --target=safari17 --global-name=Analysis --outfile="$DERIVED_FILE_DIR/analysis.js"
+"$esbuild" ios/Shared/game.ts --bundle --target=safari16.4 --global-name=GameCore --outfile="$out/game.js"
+"$esbuild" ios/Shared/engine.ts --bundle --target=safari16.4 --global-name=Analysis --outfile="$DERIVED_FILE_DIR/analysis.js"
 
 # Embed the worker and its WASM so WebKit only needs this one local file.
 stockfish=node_modules/stockfish/bin/stockfish-19-lite-single

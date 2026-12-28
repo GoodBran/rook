@@ -49,8 +49,8 @@ struct Act: Equatable {
     var delay = 0.0
 }
 
-@MainActor @Observable
-final class Game {
+@MainActor
+final class Game: ObservableObject {
     enum Phase { case opening, ready, wrong, replying, revealing }
 
     let core: GameCore
@@ -58,38 +58,38 @@ final class Game {
     private let engine = Stockfish()
     private let file: URL
     private let defaults: UserDefaults
-    private(set) var state: Snapshot
-    private(set) var position: Position
-    private(set) var travel: BoardMove?
-    private(set) var phase = Phase.ready
-    private(set) var mistake: Move?
-    private(set) var boardID = 0
-    private(set) var streakWinID = 0
-    private(set) var impact: Impact?
-    private(set) var acts: [String: Act] = [:]
+    @Published private(set) var state: Snapshot
+    @Published private(set) var position: Position
+    @Published private(set) var travel: BoardMove?
+    @Published private(set) var phase = Phase.ready
+    @Published private(set) var mistake: Move?
+    @Published private(set) var boardID = 0
+    @Published private(set) var streakWinID = 0
+    @Published private(set) var impact: Impact?
+    @Published private(set) var acts: [String: Act] = [:]
     private var actID = 0
-    private(set) var tray: [Token] = []
-    private(set) var flying: Token?
+    @Published private(set) var tray: [Token] = []
+    @Published private(set) var flying: Token?
     private var flight: Task<Void, Never>?
-    private(set) var unlockedBadge: StreakBadge?
-    private var streakBeforeLanding: Int?
-    private(set) var line: Variation?
-    private(set) var original: Variation?
-    private(set) var report: Evaluation?
-    private(set) var waiting = false
-    private(set) var engineFailed = false
-    private(set) var verdicts: [String: Verdict] = [:]
+    @Published private(set) var unlockedBadge: StreakBadge?
+    @Published private var streakBeforeLanding: Int?
+    @Published private(set) var line: Variation?
+    @Published private(set) var original: Variation?
+    @Published private(set) var report: Evaluation?
+    @Published private(set) var waiting = false
+    @Published private(set) var engineFailed = false
+    @Published private(set) var verdicts: [String: Verdict] = [:]
     private var landing: Task<Void, Never>?
     private var arrive: (() -> Void)?
     private var replyBadgeDeadline: ContinuousClock.Instant?
-    private var lateGrade = false
+    @Published private var lateGrade = false
     private var playback: Task<Void, Never>?
     private var evaluation: Task<Void, Never>?
     private var thinkingSince: ContinuousClock.Instant?
-    var panel: Panel?
-    var flipped = false
-    var message: String?
-    var prefs: Preferences {
+    @Published var panel: Panel?
+    @Published var flipped = false
+    @Published var message: String?
+    @Published var prefs: Preferences {
         didSet {
             defaults.set(try? JSONEncoder().encode(prefs), forKey: "preferences")
             if prefs.audio != oldValue.audio {

@@ -18,7 +18,7 @@ private struct ProgressDocument: FileDocument {
 }
 
 struct TransferView: View {
-    let game: Game
+    @ObservedObject var game: Game
     @State private var importing = false
     @State private var exporting = false
     @State private var document: ProgressDocument?

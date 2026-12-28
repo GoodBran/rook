@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct PlayHeader: View {
-    let game: Game
+    @ObservedObject var game: Game
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -44,7 +44,7 @@ struct PlayHeader: View {
                         .frame(width: 31, height: 31)
                         Text(streak.formatted())
                             .monospacedDigit()
-                            .contentTransition(reduceMotion ? .identity : .numericText(value: Double(streak)))
+                            .contentTransition(reduceMotion ? .identity : .count(streak))
                             .animation(reduceMotion ? nil : .snappy(duration: 0.26), value: streak)
                     }
                     .font(.title3.weight(.semibold))
@@ -121,7 +121,7 @@ private struct MedalHighlight: View {
 }
 
 struct PlayFooter: View {
-    let game: Game
+    @ObservedObject var game: Game
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var confirmingSkip = false
 
