@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreHaptics
 
 struct GamePanel: View {
     @ObservedObject var game: Game
@@ -37,7 +38,10 @@ private struct SettingsView: View {
             Group {
                 Section {
                     Toggle("Sound Effects", isOn: $game.prefs.audio)
-                    Toggle("Haptics", isOn: $game.prefs.haptics)
+                    // An iPad can't vibrate.
+                    if CHHapticEngine.capabilitiesForHardware().supportsHaptics {
+                        Toggle("Haptics", isOn: $game.prefs.haptics)
+                    }
                 }
                 Section {
                     Toggle("Board Coordinates", isOn: $game.prefs.coordinates)

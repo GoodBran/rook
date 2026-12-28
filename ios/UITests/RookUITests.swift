@@ -7,7 +7,10 @@ final class RookUITests: XCTestCase {
         continueAfterFailure = false
         app.launchArguments = ["-uitest", "-fresh"]
         app.launch()
-        XCTAssertTrue(app.buttons["Hint"].waitForExistence(timeout: 6))
+        // It stays disabled until the opponent's opening move lands.
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true AND enabled == true"),
+                                              object: app.buttons["Hint"])
+        wait(for: [ready], timeout: 15)
     }
 
     private func capture(_ name: String) {
