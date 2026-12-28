@@ -27,12 +27,12 @@ test -s "$stockfish.js" && test -s "$stockfish.wasm" || {
   printf '");\n</script>\n'
 } > "$out/engine.html"
 {
-  printf 'Rook for iPhone\n\n'
+  printf 'Rook for iPhone\n\nCopyright © 2026 Bran Liang. Rook is free software under the GNU General Public License, version 3, included below.\nIt comes with no warranty. Source code: https://github.com/GoodBran/rook\n\n'
   sed -n -e '/^- Puzzles from /p' -e '/^- \[Chess piece SVGs /p' -e '/^- \[Stockfish.js\]/p' -e '/^- \[Chess pieces.wav /p' CREDITS.md
   printf '\nChess pieces rendered as PNGs for iPhone.\n'
   printf '\nChess rules by Jeff Hlywa and chess.js contributors (BSD-2-Clause).\n'
-  for license in chess.js/LICENSE stockfish/Copying.txt; do
-    printf '\n\n%s\n\n' "$license"
-    cat "node_modules/$license"
+  for license in ios/Artwork/Board/LICENSE node_modules/chess.js/LICENSE LICENSE; do
+    printf '\n\n%s\n\n' "${license#node_modules/}"
+    cat "$license"
   done
 } > "$out/licenses.txt"

@@ -230,7 +230,9 @@ private struct AboutView: View {
                 }
                 Section("Credits") {
                     Text("Puzzles from the Lichess open database. Chess rules by chess.js. Engine by the Stockfish and Stockfish.js contributors.")
-                    Text("[Chess pieces by Cburnett](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)")
+                    Text("[Chess pieces by Cburnett](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces) · BSD license")
+                    Text("Rook is free software under the GNU General Public License, version 3.")
+                    Link("Rook source code", destination: URL(string: "https://github.com/GoodBran/rook")!)
                     Link("Stockfish.js source and build instructions", destination: URL(string: "https://github.com/nmrugg/stockfish.js/tree/6ab3d63f7fe06d609b113f1caff2eac039542843")!)
                     NavigationLink("Credits & licenses") {
                         ScrollView {

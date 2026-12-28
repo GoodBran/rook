@@ -45,3 +45,7 @@ Select a simulator and press Run. For a real device, first set your own team and
 | `site/` | The landing page |
 
 Puzzles come from Lichess and the engine is Stockfish. See the [credits](CREDITS.md) for authors and licenses.
+
+## License
+
+Rook is free software under the [GNU General Public License, version 3](LICENSE), the license of the Stockfish engine it includes.
