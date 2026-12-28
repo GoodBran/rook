@@ -19,6 +19,12 @@ The app was first called Knightfall. Progress files keep the `knightfall.progres
 - The first solve in a streak lights a small flame on the board's frame. Every solve after it makes the fire taller and wider until it covers the whole top edge at 5, and it keeps climbing from there. Streaks of 5, 10 and 25 also add sparks, sound and haptic beats. When the streak ends, the fire gutters down to one ember and leaves smoke. The frame stays cold in practice and analysis. Debug builds can start at any streak with the launch arguments `-uitest -fresh -streak 24`, which use separate save data.
 - Stockfish grades the puzzle line while you think, so the badge stamps down as your piece lands. Each grade lands in its own way. **Brilliant** spins up, slams down and sends light across the board, while a **Blunder** hits hard and rattles. Tap a grade under **Move Grades** to see it land. When your opponent replies, the badge flies to the tray under the status line. The effects follow the system Reduce Motion setting.
 
+## Every screen
+
+- [Stage.swift](Rook/Stage.swift) places the header, board and controls from the size of the window alone, never the kind of device. It stacks them or puts the controls beside the board, whichever gives the larger board. That covers iPhone and iPad both ways round, iPad windows of any size and iPhone Duo closed or open.
+- When iPhone Duo is partly folded, the board takes one half and the controls the other, so nothing crosses the fold. This uses the reserved regions from iOS 27.1.
+- The app keeps to one window on iPad, because two would overwrite each other's progress.
+
 ## Stats
 
 - Your rating starts at 1500. Each finished puzzle counts as an Elo game against its Lichess rating. The largest change shrinks from 80 points to 16 over the first 64 puzzles. Only a clean first try wins. Mistakes, hints, analysis, revealed solutions and skips lose. Practice doesn't count.
@@ -28,7 +34,7 @@ The app was first called Knightfall. Progress files keep the `knightfall.progres
 
 ## Keep your progress
 
-Progress saves on this iPhone after each move. To transfer a game, open **Settings → Transfer Progress**, choose **Save progress file** and save it in Files. On the other iPhone choose **Load progress file**, check the preview and select **Replace progress**. This transfers the active round, practice session, results and statistics. Files saved by the old web version, Knightfall, still load. Rook keeps their bookmarks in the file but doesn't show them. Rook resumes the current puzzle even if the file used a difficulty or tactic filter. Subsequent puzzles come from the full collection. Control preferences stay on each device.
+Progress saves on the device after each move. To transfer a game, open **Settings → Transfer Progress**, choose **Save progress file** and save it in Files. On the other device choose **Load progress file**, check the preview and select **Replace progress**. This transfers the active round, practice session, results and statistics. Files saved by the old web version, Knightfall, still load. Rook keeps their bookmarks in the file but doesn't show them. Rook resumes the current puzzle even if the file used a difficulty or tactic filter. Subsequent puzzles come from the full collection. Control preferences stay on each device.
 
 ## Project layout
 
@@ -41,7 +47,7 @@ Progress saves on this iPhone after each move. To transfer a game, open **Settin
 - [project.yml](project.yml) is the XcodeGen source. After adding Swift files or changing target settings, run `cd ios && xcodegen generate` from the repository root. Commit the generated project with the spec.
 - The Rook icon is a rook, the bird, wearing a castle crown. Its light and dark versions and the launch screen mark come from [Artwork](Artwork). The [classic chess pieces](Artwork/Board) are by Cburnett ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)). Run `sh ios/artwork.sh` with `rsvg-convert` installed to regenerate the asset catalog images. Controls, badges and move grades use SF Symbols.
 
-To run the simulator checks from the repository root, substitute an available iPhone simulator if needed.
+To run the simulator checks from the repository root, substitute an available simulator if needed.
 
 ```sh
 xcodebuild -project ios/Rook.xcodeproj -scheme Rook \

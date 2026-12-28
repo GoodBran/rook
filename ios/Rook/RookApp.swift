@@ -64,6 +64,7 @@ struct RookApp: App {
 struct GameScreen: View {
     @ObservedObject var game: Game
     @Environment(\.scenePhase) private var scene
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var canAdvance: Bool {
         game.prefs.autoNext && game.complete && game.round.done != "revealed" && !game.round.review &&
@@ -73,13 +74,9 @@ struct GameScreen: View {
     var body: some View {
         NavigationStack {
             GeometryReader { proxy in
-                let analysis = game.line != nil
-                let width = max(0, proxy.size.width - 36)
-                let minimum: CGFloat = analysis ? 316 : 245
-                let side = min(width, max(0, proxy.size.height - minimum))
-                let spare = proxy.size.height - side
-                let top = analysis ? min(116, spare * 0.3) : min(106, spare * 0.27)
-                VStack(spacing: 0) {
+                let stage = Stage(proxy.size, fold: proxy.fold, analysis: game.line != nil)
+                let side = stage.board.width
+                StageLayout(stage: stage) {
                     Group {
                         if let line = game.line {
                             AnalysisHeader(game: game, line: line)
@@ -87,7 +84,7 @@ struct GameScreen: View {
                             PlayHeader(game: game)
                         }
                     }
-                    .frame(height: top)
+                    .frame(height: stage.header.height)
                     ZStack {
                         // Beside the board, not behind it as a background. A new board id would reset the fire.
                         HeatWall(heat: game.heat, streak: game.displayedStreak, side: side,
@@ -116,12 +113,11 @@ struct GameScreen: View {
                         }
                     }
                 }
-                .padding(.horizontal, 18)
-                .frame(maxWidth: .infinity)
+                .animation(reduceMotion ? nil : .snappy(duration: 0.35), value: proxy.fold == nil)
             }
             .background { EffectWarmup() }
             .background(Theme.field.ignoresSafeArea())
-            .navigationTitle(game.line == nil ? "" : "Analysis")
+            .modifier(BarTitle(title: game.line == nil ? "" : "Analysis"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -180,6 +176,29 @@ struct GameScreen: View {
             Button("Reset Position", systemImage: "arrow.counterclockwise") { game.loadLine(solution: false) }
         } label: {
             Label("Analysis options", systemImage: "ellipsis")
+        }
+    }
+}
+
+// Buttons at the side need no bar across the top. A title would bring one back and shrink the board.
+private struct BarTitle: ViewModifier {
+    let title: String
+
+    func body(content: Content) -> some View {
+        if #available(iOS 27.1, *) {
+            content.modifier(Sided(title: title))
+        } else {
+            content.navigationTitle(title)
+        }
+    }
+
+    @available(iOS 27.1, *)
+    private struct Sided: ViewModifier {
+        let title: String
+        @Environment(\.toolbarVerticalEdge) private var edge
+
+        func body(content: Content) -> some View {
+            content.navigationTitle(edge == nil ? title : "")
         }
     }
 }

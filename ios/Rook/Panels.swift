@@ -222,7 +222,7 @@ private struct AboutView: View {
                 }
                 Section("Analysis") {
                     Text("Positive scores favor White. Negative scores favor Black. M means a forced mate. Tap Best line to play through Stockfish’s suggestion.")
-                    Text("Stockfish 19 Lite runs offline on this iPhone. Move grades are estimates. Each search stops at depth 15 or 110,000 nodes.")
+                    Text("Stockfish 19 Lite runs offline on this device. Move grades are estimates. Each search stops at depth 15 or 110,000 nodes.")
                 }
                 Section("Credits") {
                     Text("Puzzles from the Lichess open database. Chess rules by chess.js. Engine by the Stockfish and Stockfish.js contributors.")

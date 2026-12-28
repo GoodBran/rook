@@ -296,6 +296,7 @@ struct PlayFooter: View {
                         .contentShape(Rectangle())
                 }
             }
+            .frame(maxWidth: 480)
             .disabled(game.busy)
             .animation(reduceMotion ? nil : .spring(duration: 0.24, bounce: 0.4), value: game.complete)
         }

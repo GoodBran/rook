@@ -2,9 +2,9 @@
 
 # Rook
 
-Chess puzzles for iPhone that work anywhere, even in airplane mode.
+Chess puzzles for iPhone and iPad that work anywhere, even in airplane mode.
 
-Rook has 30,000 puzzles and Stockfish built in. There are no ads and no accounts, and your progress stays on your phone. See more at [rook.goodbran.com](https://rook.goodbran.com/).
+Rook has 30,000 puzzles and Stockfish built in. There are no ads and no accounts, and your progress stays on your device. See more at [rook.goodbran.com](https://rook.goodbran.com/).
 
 <p>
 <img src="docs/play.webp" alt="A puzzle on a streak of seven, with flames along the top of the board" width="24%">
@@ -21,14 +21,14 @@ Rook isn't on the App Store yet. It's in internal testing.
 
 ## Run it
 
-You need Xcode 26, Node.js 22.12 or later, and an iPhone or simulator with iOS 16.4 or later.
+You need Xcode 27.1 or later, Node.js 22.12 or later, and an iPhone, iPad or simulator with iOS 16.4 or later.
 
 ```sh
 npm ci
 open ios/Rook.xcodeproj
 ```
 
-Select a simulator and press Run. For a real iPhone, first set your own team and bundle identifier under **Signing & Capabilities**.
+Select a simulator and press Run. For a real device, first set your own team and bundle identifier under **Signing & Capabilities**.
 
 ## Test it
 

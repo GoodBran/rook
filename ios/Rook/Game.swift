@@ -175,7 +175,7 @@ final class Game: ObservableObject {
     private func commit() throws {
         state = try core.read("snapshot")
         do { try core.export().write(to: file, options: .atomic) }
-        catch { message = "Couldn’t save progress. Check the available storage on this iPhone." }
+        catch { message = "Couldn’t save progress. Check the available storage on this device." }
     }
 
     // Count only the time with the puzzle on screen.

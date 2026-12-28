@@ -35,10 +35,10 @@ struct TransferView: View {
                         LabeledContent("Best streak", value: preview.best.formatted())
                     }
                     Section {
-                        Text("This replaces the progress on this iPhone. Your settings stay the same.")
+                        Text("This replaces the progress on this device. Your settings stay the same.")
                         Button("Replace progress", role: .destructive) {
                             do { try game.restore(data) }
-                            catch { self.error = "Couldn’t save progress. Check the available storage on this iPhone." }
+                            catch { self.error = "Couldn’t save progress. Check the available storage on this device." }
                         }
                         Button("Cancel") { pending = nil; error = nil }
                     }
@@ -55,7 +55,7 @@ struct TransferView: View {
                             Label("Load progress file", systemImage: "square.and.arrow.down")
                         }
                     } footer: {
-                        Text("Save your puzzle, results and statistics to Files. You can load this file on another iPhone.")
+                        Text("Save your puzzle, results and statistics to Files. You can load this file on another iPhone or iPad.")
                     }
                 }
                 if let error { Text(error).foregroundStyle(.red) }

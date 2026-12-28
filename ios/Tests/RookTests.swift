@@ -359,6 +359,35 @@ final class RookTests: XCTestCase {
         XCTAssertTrue(game.acts.isEmpty)
     }
 
+    func testStageFitsEveryWindow() {
+        // Phones both ways round, iPhone Duo closed and open, iPads whole and split, and a tiny window.
+        let sizes: [(CGFloat, CGFloat)] = [(375, 603), (402, 740), (440, 820), (667, 331), (750, 337), (390, 560),
+                                           (590, 440), (462, 600), (1024, 1290), (1366, 950), (744, 1060), (1133, 670),
+                                           (500, 1290), (678, 950), (320, 480)]
+        for (width, height) in sizes {
+            for analysis in [false, true] {
+                let window = CGRect(x: 0, y: 0, width: width, height: height)
+                let folds = [nil, CGRect(x: width / 2 - 15, y: 0, width: 30, height: height),
+                             CGRect(x: 0, y: height / 2 - 15, width: width, height: 30)]
+                for fold in folds {
+                    let stage = Stage(window.size, fold: fold, analysis: analysis)
+                    let frames = [stage.header, stage.board, stage.footer]
+                    let name = "\(width)x\(height) fold \(String(describing: fold)) \(stage)"
+                    XCTAssertEqual(stage.board.width, stage.board.height, name)
+                    for (index, frame) in frames.enumerated() {
+                        XCTAssertTrue(window.insetBy(dx: -0.01, dy: -0.01).contains(frame), name)
+                        if let fold { XCTAssertFalse(fold.insetBy(dx: 0.01, dy: 0.01).intersects(frame), name) }
+                        for other in frames.dropFirst(index + 1) {
+                            XCTAssertFalse(frame.insetBy(dx: 0.01, dy: 0.01).intersects(other), name)
+                        }
+                    }
+                    // The board always takes about half of the shorter side or more.
+                    if fold == nil { XCTAssertGreaterThan(stage.board.width, min(width, height) * 0.49, name) }
+                }
+            }
+        }
+    }
+
     func testCheckmateCalloutNeverCoversTheKing() {
         for whiteBelow in [true, false] {
             let layout = BoardLayout(320, whiteBelow: whiteBelow)

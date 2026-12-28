@@ -38,6 +38,7 @@
 		B8C734200C11AFFE5C74741B /* RookUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2845C8F6973D3CD142523DC /* RookUITests.swift */; };
 		C056FCDB51B143CE5C8F540B /* Rook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 931370D77D52E43C659099F4 /* Rook.swift */; };
 		C3D0E50E7678DF5C7AA82F4C /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0255F073C6DBDBC244F6FD9 /* StatsView.swift */; };
+		C5B28B56D35A98B0E7CCB882 /* Stage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24E9E7AD02F69E661B19C12E /* Stage.swift */; };
 		C765DCD2753366B18C4DDF4C /* heat3.wav in Resources */ = {isa = PBXBuildFile; fileRef = 4901B4057302AFD79485E136 /* heat3.wav */; };
 		C96C653E708F05D12EC7C99E /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = 759144678DC25FDD6B925369 /* Board.swift */; };
 		D4384C1A2EBC44F50A226256 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D8533943510ACB69B9237B6 /* Components.swift */; };
@@ -67,6 +68,7 @@
 		063D4D7B2F867E2BEB6C6291 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0EED99C5442C800199601BAF /* douse.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = douse.wav; sourceTree = "<group>"; };
 		14A602077AF992A1D22BC9B0 /* Compatibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compatibility.swift; sourceTree = "<group>"; };
+		24E9E7AD02F69E661B19C12E /* Stage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage.swift; sourceTree = "<group>"; };
 		2970A475DCF3F26A17C649E2 /* Rook.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Rook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2E95E4EE78BE05BAEDC7EC90 /* collect1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = collect1.wav; sourceTree = "<group>"; };
 		30A20F770A4A5C3B49E3ABA3 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -175,6 +177,7 @@
 				063D4D7B2F867E2BEB6C6291 /* PrivacyInfo.xcprivacy */,
 				931370D77D52E43C659099F4 /* Rook.swift */,
 				EC6FFAD5D30C5EE99BA926C5 /* RookApp.swift */,
+				24E9E7AD02F69E661B19C12E /* Stage.swift */,
 				A0255F073C6DBDBC244F6FD9 /* StatsView.swift */,
 				8A6E2E45D32729518108A053 /* Stockfish.swift */,
 				30A20F770A4A5C3B49E3ABA3 /* Theme.swift */,
@@ -382,6 +385,7 @@
 				26E59C80813CFDB38DD08AB0 /* Preferences.swift in Sources */,
 				C056FCDB51B143CE5C8F540B /* Rook.swift in Sources */,
 				A3AAECC619E04439600AF2F4 /* RookApp.swift in Sources */,
+				C5B28B56D35A98B0E7CCB882 /* Stage.swift in Sources */,
 				C3D0E50E7678DF5C7AA82F4C /* StatsView.swift in Sources */,
 				9F91A331CAC29D7B1CFE643C /* Stockfish.swift in Sources */,
 				A58D1309D7B3E2EC837C1BD6 /* Theme.swift in Sources */,
@@ -439,8 +443,8 @@
 				INFOPLIST_FILE = Rook/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Rook;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -450,7 +454,7 @@
 				PRODUCT_MODULE_NAME = Rook;
 				PRODUCT_NAME = Rook;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -637,8 +641,8 @@
 				INFOPLIST_FILE = Rook/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Rook;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -648,7 +652,7 @@
 				PRODUCT_MODULE_NAME = Rook;
 				PRODUCT_NAME = Rook;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
