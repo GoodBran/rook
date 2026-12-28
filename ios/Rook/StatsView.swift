@@ -102,7 +102,7 @@ private struct RatingCard: View {
                     AxisGridLine().foregroundStyle(Theme.text.opacity(0.12))
                     AxisValueLabel {
                         if let rating = value.as(Int.self) {
-                            Text(String(rating)).font(.caption).foregroundStyle(Theme.quiet)
+                            Text(String(rating)).font(.caption).foregroundStyle(Theme.quiet).fixedSize()
                         }
                     }
                 }
