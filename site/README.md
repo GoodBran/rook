@@ -9,7 +9,7 @@ cf deploy dist --dry-run
 cf deploy dist
 ```
 
-`build.mjs` writes `dist/` from `src/` and `public/`, and copies only the files it lists. `cloudflare.config.ts` names the `rook-site` Worker and its domain. Nothing deploys by itself, so pushing or renaming the repository leaves the site alone. Cloudflare handles `knightfall.goodbran.com` with a proxied DNS record and a Single Redirect.
+`build.mjs` writes `dist/` from `src/` and `public/`, and copies only the files it lists. `cloudflare.config.ts` names the `rook-site` Worker and its domain. Nothing deploys by itself, so pushing or renaming the repository leaves the site alone.
 
 When Rook reaches the App Store, replace the private testing lines in `src/index.html`, `src/closing.html` and `src/support.html`, and make the store link the first button.
 
